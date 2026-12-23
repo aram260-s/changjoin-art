@@ -326,6 +326,53 @@ body.drawer-open{overflow:hidden}
   body.drawer-open .rail{visibility:visible}
   #canvas{padding:0 20px 72px}
 }
+
+/* ── GIFT VIEW (v3) ── */
+.gift-wrap{padding:0 0 80px;}
+.gift-head{padding:clamp(40px,6vw,96px) var(--pad) clamp(16px,2.2vw,32px); max-width:1320px; margin:0 auto;}
+.gift-k{font-family:var(--latin); font-size:11px; letter-spacing:.18em; color:var(--mut-2); text-transform:uppercase;}
+.gift-h{margin-top:12px; font-family:var(--sans); font-weight:800; font-size:clamp(28px,3.8vw,56px); letter-spacing:-.04em; line-height:1.14; color:var(--ink); word-break:keep-all;}
+.gift-sub{margin-top:14px; max-width:62ch; font-size:14.5px; line-height:1.7; color:var(--mut);}
+.gift-bar{display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; justify-content:space-between; padding:0 var(--pad) 16px; max-width:1320px; margin:0 auto; border-bottom:1px solid var(--line);}
+.gift-filters{display:flex; flex-wrap:wrap; gap:2px 16px;}
+.gift-filter{min-height:44px; padding:0 2px; background:none; border:0; border-bottom:1px solid transparent; color:var(--mut); font-family:var(--sans); font-size:13.5px; cursor:pointer;}
+.gift-filter:hover{color:var(--ink);}
+.gift-filter.active{color:var(--ink); border-bottom-color:var(--mint);}
+.gift-count{font-size:12.5px; color:var(--mut-2);}
+.gift-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.4vw,24px) clamp(8px,.9vw,14px); padding:24px var(--pad) 40px; max-width:1320px; margin:0 auto;}
+.g-card{display:flex; flex-direction:column; align-items:stretch; text-align:left; background:var(--paper); border:1px solid var(--line); color:inherit; cursor:pointer; padding:0; font:inherit; transition:border-color .2s;}
+.g-card:hover{border-color:var(--ink);}
+.g-card figure{margin:0; aspect-ratio:4/3; overflow:hidden; background:var(--line-2);}
+.g-card figure img{width:100%; height:100%; object-fit:cover; display:block;}
+.g-body{display:flex; flex-direction:column; gap:5px; padding:13px 15px 17px;}
+.g-cat{font-family:var(--latin); font-size:10.5px; letter-spacing:.13em; color:var(--mut-2); text-transform:uppercase;}
+.g-name{font-family:var(--sans); font-weight:700; font-size:16px; letter-spacing:-.01em; line-height:1.3; color:var(--ink);}
+.g-price{font-family:var(--latin); font-size:15px; color:var(--ink);}
+.g-min{font-size:12.5px; color:var(--mut-2);}
+.g-spec{font-size:13px; line-height:1.55; color:var(--mut); display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.g-more{margin-top:5px; font-size:12px; color:var(--mint);}
+.g-card.textonly{background:transparent;}
+.g-card.textonly .g-body{padding-top:18px;}
+.g-modal{position:fixed; inset:0; z-index:200; display:flex; align-items:center; justify-content:center; padding:20px; background:rgba(18,18,17,.6);}
+.g-modal[hidden]{display:none;}
+.g-modal-panel{position:relative; background:var(--paper); max-width:860px; width:100%; max-height:90vh; overflow:auto; padding:clamp(18px,2.4vw,30px);}
+.g-detail{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(16px,2vw,28px); color:var(--ink);}
+.g-detail-fig{margin:0; background:var(--line-2); aspect-ratio:4/3; overflow:hidden;}
+.g-detail-fig img{width:100%; height:100%; object-fit:cover; display:block;}
+.g-detail-h{font-family:var(--sans); font-weight:800; font-size:clamp(22px,2.4vw,32px); letter-spacing:-.03em; line-height:1.25; color:var(--ink); margin:6px 0 8px;}
+.g-detail-price{font-family:var(--latin); font-size:20px; color:var(--ink); margin:0 0 14px;}
+.g-detail-dl{margin:0 0 14px; display:grid; gap:8px;}
+.g-detail-dl div{display:grid; grid-template-columns:76px minmax(0,1fr); gap:10px;}
+.g-detail-dl dt{font-size:12px; color:var(--mut-2); padding-top:2px;}
+.g-detail-dl dd{margin:0; font-size:13.5px; line-height:1.55; color:var(--ink-2);}
+.g-detail-spec{font-size:14px; line-height:1.7; color:var(--ink-2); margin:0 0 16px;}
+.g-detail-cta{margin:0;}
+.g-detail-cta a{display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid var(--ink); color:var(--ink); text-decoration:none; font-size:13.5px;}
+.g-detail-cta a:hover{border-color:var(--mint); color:var(--mint);}
+.g-modal-close{position:absolute; top:10px; right:10px; width:44px; height:44px; border:0; background:transparent; font-size:18px; cursor:pointer; color:var(--ink);}
+@media (max-width:1100px){ .gift-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:720px){ .gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .g-detail{grid-template-columns:1fr;} }
+
 </style>
 </head>
 <body>
@@ -351,6 +398,7 @@ body.drawer-open{overflow:hidden}
     </div>
 
     <div class="rail-foot">
+      <span class="k">창조인 브랜드마케팅팀</span>
       <span>서울 금천구 범안로 1126 대륭테크노타운21차 911·912호</span>
       <a href="mailto:art@changjoinkorea.kr?subject=%5B%ED%94%84%EB%A1%9C%EC%A0%9D%ED%8A%B8%20%EB%AC%B8%EC%9D%98%5D">art@changjoinkorea.kr</a>
       <a href="tel:0269338119">02-6933-8119</a>
@@ -369,6 +417,7 @@ body.drawer-open{overflow:hidden}
       <div class="crumb" id="crumb"><span>Works</span><span aria-hidden="true">—</span><b id="crumbCat">전체</b></div>
       <nav class="topnav" aria-label="주요 메뉴">
         <a href="#/" data-nav="home">Works</a>
+        <a href="#/gift" data-nav="gift">Gift</a>
         <a href="#/about" data-nav="about">About</a>
         <a href="#/contact" data-nav="contact">Contact</a>
         <a class="shop" href="https://smartstore.naver.com/changjoin_art" target="_blank" rel="noopener">Shop ↗</a>
@@ -410,6 +459,7 @@ body.drawer-open{overflow:hidden}
     var out = { view:'home', id:null, cat: q.cat || 'all' };
     if (parts[0] === 'work' && parts[1]) { out.view = 'work'; out.id = decodeURIComponent(parts[1]); out.cat = q.cat || 'all'; }
     else if (parts[0] === 'about') out.view = 'about';
+    else if (parts[0] === 'gift') out.view = 'gift';
     else if (parts[0] === 'contact') out.view = 'contact';
     if (out.cat !== 'all' && !CATS.some(function(c){ return c.key === out.cat; })) out.cat = 'all';
     return out;
@@ -498,72 +548,6 @@ body.drawer-open{overflow:hidden}
     }).join('') + '</dl></div>';
   }
 
-  /* 컷별 이미지 종류(v3.1) — 파일명 1:1 매핑(seed_data.CUT_KINDS와 동일). */
-var CUT_KINDS = {
-  "work-358.jpg": "현장 사진",
-  "work-358-2.jpg": "현장 사진",
-  "work-358-3.jpg": "현장 사진",
-  "work-358-4.jpg": "현장 사진",
-  "work-342.jpg": "공간 설계 3D 투시도",
-  "work-342-2.jpg": "공간 설계 3D 투시도",
-  "work-342-3.jpg": "공간 설계 3D 투시도",
-  "work-342-4.jpg": "공간 설계 3D 투시도",
-  "work-342-5.jpg": "공간 설계 3D 투시도",
-  "work-342-6.jpg": "공간 설계 3D 투시도",
-  "work-375.jpg": "제작 목업",
-  "work-375-2.jpg": "실물 사진",
-  "work-375-3.jpg": "목업 디테일",
-  "work-373.jpg": "공간 설계 렌더링",
-  "work-373-2.jpg": "현장 사진",
-  "work-373-3.jpg": "현장 사진",
-  "work-402.jpg": "영상 스틸컷",
-  "work-402-2.jpg": "영상 화면 목업",
-  "work-374.jpg": "현장 사진",
-  "work-374-2.jpg": "현장 사진",
-  "work-395.jpg": "제작 목업",
-  "work-395-2.jpg": "제작 원고",
-  "work-401.jpg": "현장 설치 화면",
-  "work-401-2.jpg": "현장 설치 화면",
-  "work-397.jpg": "제작 목업",
-  "work-397-2.jpg": "제작 목업",
-  "work-397-3.jpg": "제작 목업",
-  "work-299.jpg": "공간 설계 3D 투시도",
-  "work-299-2.jpg": "현장 사진",
-  "work-299-3.jpg": "현장 사진",
-  "work-298.jpg": "현장 사진",
-  "work-298-2.jpg": "현장 사진",
-  "work-298-3.jpg": "현장 사진",
-  "work-393.jpg": "제작 목업",
-  "work-393-2.jpg": "제작 목업",
-  "work-379.jpg": "실물 사진",
-  "work-379-2.jpg": "제작 원고",
-  "work-399.jpg": "제작 원고",
-  "work-399-2.jpg": "제작 원고",
-  "work-403.jpg": "제작 원고",
-  "work-403-2.jpg": "제작 목업",
-  "work-232.jpg": "제작 원고",
-  "work-232-2.jpg": "제작 원고",
-  "work-235.jpg": "제작 원고",
-  "work-235-2.jpg": "제작 원고",
-  "work-235-3.jpg": "제작 원고",
-  "work-400.jpg": "제작 목업",
-  "work-400-2.jpg": "제작 원고",
-  "work-400-3.jpg": "제작 원고",
-  "work-234.jpg": "제작 원고",
-  "work-234-2.jpg": "제작 원고",
-  "work-231.jpg": "제작 목업",
-  "work-231-2.jpg": "제작 목업",
-  "work-332.jpg": "제작 목업",
-  "work-332-2.jpg": "현장 사진",
-  "work-377.jpg": "키오스크 화면 렌더링",
-  "work-377-2.jpg": "키오스크 화면 렌더링",
-  "work-223.jpg": "영상 스틸컷",
-  "work-223-2.jpg": "영상 스틸컷",
-  "work-224.jpg": "영상 스틸컷",
-  "work-224-2.jpg": "영상 스틸컷",
-  "work-222.jpg": "영상 스틸컷",
-  "work-222-2.jpg": "영상 스틸컷"
-};;
   function workHTML(id){
     var w = byId(id);
     if (!w) return '<div class="page-top"><span class="k">Not found</span><h1>프로젝트를 찾을 수 없습니다.</h1><p class="lead"><a href="#/">← 인덱스로 돌아가기</a></p></div>';
@@ -572,9 +556,8 @@ var CUT_KINDS = {
     var plates = [w.image].concat((w.gallery || []).filter(function(s){ return s && s !== w.image; }));
     var gal = plates.map(function(src, k){
       var tag = k === 0 ? '대표 이미지' : ('상세 ' + pad2(k + 1));
-      var kind = CUT_KINDS[String(src || '').split('/').pop()] || '이미지';
-      return '<figure class="plate' + (k === 0 ? ' first' : '') + '"><div class="frame"><img src="' + esc(src) + '" alt="' + esc(w.title) + ' — ' + kind + ' ' + tag + '"' + (k > 0 ? ' loading="lazy"' : '') + ' width="1200" height="900"></div>' +
-        '<figcaption><span>Detail ' + pad2(k + 1) + ' / ' + pad2(plates.length) + ' · ' + kind + '</span><span>' + esc([w.client, w.year].filter(Boolean).join(' · ')) + '</span></figcaption></figure>';
+      return '<figure class="plate' + (k === 0 ? ' first' : '') + '"><div class="frame"><img src="' + esc(src) + '" alt="' + esc(w.title) + ' — ' + tag + '"' + (k > 0 ? ' loading="lazy"' : '') + ' width="1200" height="900"></div>' +
+        '<figcaption><span>Detail ' + pad2(k + 1) + ' / ' + pad2(plates.length) + '</span><span>' + esc([w.client, w.year].filter(Boolean).join(' · ')) + '</span></figcaption></figure>';
     }).join('');
     var pool = S.cat === 'all' ? WORKS : listForCat(S.cat);
     var pi = pool.indexOf(w); if (pi < 0) pi = i;
@@ -612,12 +595,12 @@ var CUT_KINDS = {
       ['04','콘텐츠 제작','영상 · VR · 인쇄 · 맞춤제작'],
       ['05','납품 · 결과보고','납품 · 설치 · 운영까지 전 공정 관리']
     ].map(function(r){ return '<div class="proc-row"><span class="proc-n">' + r[0] + '</span><h3 class="proc-t">' + r[1] + '</h3><p class="proc-d">' + r[2] + '</p></div>'; }).join('');
-    var clients = ['서울특별시청','서울 은평구청','서울 중구청','서울 동작구청','서울 금천구청','대구광역시 서구청','경기도 하남시','충청남도 서산시','강원특별자치도교육청','국민건강보험공단','독거노인종합지원센터','LG유플러스','한화','경북 예천소방서','경기 송탄소방서','장흥소방서','부천소방서','포천소방서','수원소방서','안실련(안전생활실천시민연합)'];
+    var clients = ['서울특별시청','서울 은평구청','대구광역시 서구청','충청남도 서산시','강원특별자치도교육청','독거노인종합지원센터','부천소방서','포천소방서','수원소방서'];
     return '<header class="page-top"><span class="k">About — 맞추다. Made to fit you.</span><h1>맞추다.<br>쓰일 때, 비로소 완성됩니다.</h1>' +
         '<p class="lead">창조인 아트 | 공간 · 그래픽 · 디지털 디자인 스튜디오</p></header>' +
       '<section class="about-grid"><div><span class="k">Overview</span></div>' +
-        '<div><p class="manifesto"><strong>맞추다. — Made to fit you.</strong><br>의뢰하는 사람의 목적과 사용하는 사람의 일상을 하나의 디자인에 담습니다. 사람에 맞추고, 목적에 맞추고, 공간에 맞추고, 눈높이에 맞춥니다. 재난 현장과 안전체험관에서 10년 가까이 일해 온 ㈜창조인의 디자인 스튜디오입니다. 기획부터 디자인, 인쇄, 제작, 결과보고까지 한 팀이 끝까지 맡습니다.</p>' +
-          '<div class="stats"><div class="stat"><b>25</b><span>선별한 대표 실적 — 공간·전시, 그래픽, 디지털</span></div><div class="stat"><b>20</b><span>함께한 기관 — 관공서·공공기관·기업</span></div></div></div></section>' +
+        '<div><p class="manifesto"><strong>맞추다. — Made to fit you.</strong><br>의뢰하는 사람의 목적과 사용하는 사람의 일상을 하나의 디자인에 담습니다. 사람에 맞추고, 목적에 맞추고, 공간에 맞추고, 눈높이에 맞춥니다. 재난 현장과 안전체험관에서 10년 가까이 일해 온 ㈜창조인 브랜드마케팅팀입니다. 창조인 아트와 창조인 기프트의 기획부터 디자인, 인쇄, 제작, 결과보고까지 한 팀이 끝까지 맡습니다.</p>' +
+          '<div class="stats"><div class="stat"><b>12</b><span>맞춤형 공간·전시 · 디지털 프로젝트</span></div><div class="stat"><b>9</b><span>함께한 기관 — 관공서·공공기관·기업</span></div></div></div></section>' +
       '<section class="about-grid"><div><span class="k">Practices</span></div><div class="pr-rows">' + practices + '</div></section>' +
       '<section class="about-grid"><div><span class="k">Process</span></div><div class="proc-rows">' + proc + '</div></section>' +
       '<section class="about-grid"><div><span class="k">Clients</span></div><ul class="clients">' + clients.map(function(n){ return '<li>' + esc(n) + '</li>'; }).join('') + '</ul></section>' +
@@ -642,7 +625,7 @@ var CUT_KINDS = {
   }
 
   function footNote(){
-    return '<p class="note-foot"><span>작품별로 실제 현장 사진, 제작 원고, 목업, 설계 렌더링 및 영상 스틸컷을 구분하여 표시합니다. 목업과 렌더링은 실제 결과물과 일부 차이가 있을 수 있습니다. 사업명·발주처·계약 정보는 나라장터 공시와 계약·납품 문서를 대조해 기재했습니다.</span>' +
+    return '<p class="note-foot">' +
       '<span class="links"><a href="mailto:art@changjoinkorea.kr">art@changjoinkorea.kr</a><a href="tel:0269338119">02-6933-8119</a><a href="https://www.instagram.com/changjoin119" target="_blank" rel="noopener">Instagram ↗</a><a href="https://blog.naver.com/changjoinkorea" target="_blank" rel="noopener">Naver Blog ↗</a></span></p>';
   }
 
@@ -657,12 +640,13 @@ var CUT_KINDS = {
       if (on) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
     });
     var catLabel = S.cat === 'all' ? '전체' : catOf(S.cat).label;
-    var _cf = document.querySelector('#crumb span'); if (_cf) _cf.textContent = (S.view === 'about' || S.view === 'contact') ? (S.view === 'about' ? 'About' : 'Contact') : 'Works';
-    $('#crumbCat').textContent = S.view === 'about' ? '소개' : (S.view === 'contact' ? '문의' : catLabel);
+    var _cf = document.querySelector('#crumb span'); if (_cf) _cf.textContent = (S.view === 'about' || S.view === 'contact' || S.view === 'gift') ? (S.view === 'about' ? 'About' : (S.view === 'gift' ? 'Gift' : 'Contact')) : 'Works';
+    $('#crumbCat').textContent = S.view === 'about' ? '소개' : (S.view === 'contact' ? '문의' : (S.view === 'gift' ? '제품' : catLabel));
 
     if (S.view === 'work') { canvas.innerHTML = workHTML(S.id) + footNote(); var cw = byId(S.id); document.title = cw ? (cw.title + ' — 창조인 아트') : '창조인 아트 — 맞추다.'; }
     else if (S.view === 'about') { canvas.innerHTML = aboutHTML() + footNote(); document.title = 'About — 창조인 아트'; }
     else if (S.view === 'contact') { canvas.innerHTML = contactHTML(); document.title = 'Contact — 창조인 아트'; }
+    else if (S.view === 'gift') { canvas.innerHTML = giftHTML(); renderGift(); document.title = 'Gift — 창조인 아트'; }
     else { canvas.innerHTML = homeHTML() + footNote(); document.title = '창조인 아트 — 캔버스 에디션 | 맞추다. | 공간·그래픽·디지털 디자인 스튜디오'; }
 
     renderCats();
@@ -778,6 +762,78 @@ var CUT_KINDS = {
   }
 
   window.addEventListener('hashchange', function(){ closeDrawer(); render(true); });
+
+  /* ── GIFT ── */
+  var GIFT = {"categories":[{"key":"edu","label":"교육·홍보상품","en":"Education"},{"key":"print","label":"인쇄물","en":"Print"},{"key":"life","label":"생활 잡화·의류","en":"Lifestyle"},{"key":"office","label":"사무·문구","en":"Office"},{"key":"safety","label":"안전용품","en":"Safety"},{"key":"premium","label":"프리미엄","en":"Premium"},{"key":"set","label":"세트상품","en":"Set"}],"items":[{"id":"cpr-green","cat":"edu","name":"CPR 교육 풍선 (초록이)","price":"8,800원","minq":"500개 이상","spec":"가슴압박 시 소리가 나는 CPR 풍선으로, 라텍스 재질이라 내구성이 우수합니다.","note":"로고 스티커 최소수량 500개 · 금액 별도","img":"gift-02.jpg","featured":true},{"id":"cpr-heart","cat":"edu","name":"CPR 교육 풍선 (심장이)","price":"9,800원","minq":"500개 이상","spec":"[초록이]와 사양이 동일하며 기능이 추가된 모델입니다. 흉골에서 검상돌기 3/4지점을 압박하면 음향효과로 압박 위치를 정확하게 교육할 수 있습니다.","note":"로고 스티커 최소수량 500개 · 금액 별도"},{"id":"worksheet","cat":"edu","name":"워크지","price":"4,000원","minq":"1,000개 이상","spec":"안전에 대해 이해하고 위급 상황 발생 시 행동요령을 배울 수 있는 워크지입니다.","img":"gift-04.jpg","featured":true},{"id":"block-ring","cat":"edu","name":"소방관·경찰관 블럭 열쇠고리","price":"금액문의","minq":"500개 이상","spec":"블록을 조립해 소방관의 역할과 화재안전을 이해하는 블럭 열쇠고리입니다."},{"id":"diy-truck","cat":"edu","name":"소방차 DIY 풍선 (종이타입)","price":"12,000원","minq":"500개 이상","spec":"직접 조립하며 소방차의 구조와 활동 과정을 배우는 소방차 DIY 키트입니다."},{"id":"diy-car","cat":"edu","name":"소방차·경찰차 DIY 풍선","price":"12,000원","minq":"500개 이상","spec":"소방차와 경찰차 그림을 직접 그리고 꾸며 보는 DIY 체험 교구입니다."},{"id":"fire-kit","cat":"edu","name":"화재안전 체험교육 키트","price":"14,000원","minq":"500개 이상","spec":"화재 및 소화기 종합 교육이 가능한 체험교육 키트로, 지시압력계 설명부터 소화기 봉인줄을 끊는 힘까지 체험할 수 있습니다.","note":"구성품 개별 구매 가능 · 로고 스티커 최소수량 500개 · 금액 별도","opts":"지시압력계 스티커 · 소화기 봉인줄 · 불모양컵 타겟 · 소화기 지급통","img":"gift-03.jpg","featured":true},{"id":"banner","cat":"print","name":"행사 안내 현수막","price":"88,000원~","minq":"1개 이상","spec":"사이즈 및 요구사항에 따라 가격 변동이 가능합니다."},{"id":"namecard","cat":"print","name":"명함","price":"30원","minq":"500개 이상","spec":"정보 구성과 디자인 적용을 통해 맞춤 제작 가능합니다."},{"id":"calendar","cat":"print","name":"캘린더","price":"6,600원","minq":"100개 이상","spec":"문구·사진 구성에 따라 맞춤 제작 가능합니다."},{"id":"picket","cat":"print","name":"피켓 / 어깨띠","price":"25,000원 / 10,000원","minq":"1개 이상","spec":"기업·기관 행사 현장에서 활용도가 높으며, 문구와 색상 적용을 통해 맞춤 제작 가능합니다."},{"id":"smallbag","cat":"print","name":"소형백","price":"3,500원","minq":"200개 이상","spec":"체험 교구의 자료를 담아 전달할 수 있는 소형 가방으로, 맞춤 디자인이 가능합니다."},{"id":"lholder","cat":"print","name":"L홀더","price":"800원","minq":"500개 이상","spec":"기업·기관 교육 및 행사에 맞춰 디자인을 적용해 맞춤 제작 가능합니다."},{"id":"package","cat":"print","name":"패키지","price":"금액문의","minq":"100개 이상","spec":"교육 목적 또는 단순 홍보 등 맞춤 내용으로 제작 가능합니다."},{"id":"leaflet","cat":"print","name":"리플렛","price":"금액문의","minq":"1,000개 이상","spec":"원하는 내용과 디자인으로 맞춤 제작이 가능한 리플렛입니다."},{"id":"brochure","cat":"print","name":"브로슈어","price":"금액문의","minq":"100개 이상","spec":"다양한 곳에 사용되는 브로슈어로, 맞춤 디자인이 가능합니다."},{"id":"msgcard","cat":"print","name":"메시지 카드","price":"150원","minq":"100개 이상","spec":"짧은 문장으로 마음이나 의미를 되새길 때 효과적인 메시지 카드입니다."},{"id":"letter","cat":"print","name":"편지지","price":"200원","minq":"100개 이상","spec":"브랜딩 아이덴티티 전달에 적합하며 표준 양식과 디자인을 적용할 수 있습니다."},{"id":"wristband","cat":"print","name":"손목띠","price":"400원","minq":"100개 이상","spec":"행사·운영 전용으로 활용되며 행사 홍보 완성도를 높일 수 있습니다."},{"id":"poster","cat":"print","name":"포스터","price":"금액문의","minq":"10개 이상","spec":"기업 행사 홍보물로 활용 가능하며 사이즈·용지·디자인 맞춤 제작이 가능합니다."},{"id":"flyer","cat":"print","name":"전단지","price":"금액문의","minq":"200개 이상","spec":"홍보·안내용으로 배포하기 좋으며 내용 구성과 디자인을 맞춤 제작 가능합니다."},{"id":"marsname","cat":"print","name":"마스네임","price":"10,000원","minq":"10개 이상","spec":"카운터 행사·마스터 등을 위해 맞춤 제작 가능하며 수량·사이즈 조정이 가능합니다."},{"id":"tumbler","cat":"life","name":"텀블러","price":"16,000원","minq":"30개 이상","spec":"일상·캠페인용으로 활용하기 좋으며 로고·디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"mug","cat":"life","name":"머그컵","price":"5,500원","minq":"50개 이상","spec":"사무실·행사 등 다양한 공간에서 사용되며 디자인 인쇄를 통해 맞춤 제작이 가능합니다.","img":"gift-05.jpg","featured":true},{"id":"towel","cat":"life","name":"손수건","price":"5,000원","minq":"300개 이상","spec":"기념·행사·판촉 등으로 활용하기 좋으며 문구·삽입을 통해 맞춤 제작이 가능합니다.","img":"gift-06.jpg","featured":true},{"id":"canvasbag","cat":"life","name":"캔버스백","price":"5,000원","minq":"100개 이상","spec":"교육·지원·체험 행사 등에서 전달하는 홍보용 패키지로 활용되며 맞춤 디자인 제작이 가능합니다."},{"id":"pouch","cat":"life","name":"파우치","price":"금액문의","minq":"100개 이상","spec":"소형 물품 포장에 적합한 아이템으로, 인쇄 디자인을 적용해 맞춤 제작이 가능합니다."},{"id":"cleaner","cat":"life","name":"양대클리너","price":"1,100원","minq":"500개 이상","spec":"전자기기, 생활용품 등 다양한 표면의 먼지와 오염을 세정할 수 있어 맞춤 디자인이 가능합니다."},{"id":"fan","cat":"life","name":"부채","price":"600원","minq":"250개 이상","spec":"안내 문구와 캐릭터를 적용해 맞춤 디자인 제작이 가능합니다."},{"id":"acrylic-stand","cat":"life","name":"아크릴 스탠드","price":"8,800원","minq":"100개 이상","spec":"전시·굿즈·홍보용 등으로 활용 가능하며 디자인 맞춤 제작이 가능합니다.","note":"소량 제작 문의"},{"id":"acrylic-keyring","cat":"life","name":"아크릴 키링","price":"11,000원","minq":"30개 이상","spec":"브랜드·굿즈·행사 기념품으로 활용 가능하며 모양·디자인 맞춤 제작이 가능합니다."},{"id":"minigun","cat":"life","name":"미니건","price":"5,000원","minq":"30개 이상","spec":"기념품·홍보용으로 활용 가능하며 디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"bell-keyring","cat":"life","name":"알랑키링","price":"9,700원","minq":"100개 이상","spec":"행사·판촉·굿즈용으로 적합하며 디자인 맞춤 제작이 가능합니다."},{"id":"smarttok","cat":"life","name":"스마트톡","price":"9,000원","minq":"30개 이상","spec":"휴대폰 사용 편의성과 홍보를 동시에 챙길 수 있어 디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"pinbutton","cat":"life","name":"콘비드 (핀버튼)","price":"7,000원","minq":"30개 이상","spec":"행사·판촉용으로 활용 가능하며 이미지·문구 맞춤 제작이 가능합니다."},{"id":"coaster","cat":"life","name":"코스터","price":"3,300원","minq":"100개 이상","spec":"카페·행사·사무 공간에서 활용 가능하며 재질·디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"tattoo","cat":"life","name":"타투 스티커","price":"금액문의","minq":"100개 이상","spec":"행사·캠페인용으로 활용하기 좋으며 디자인 맞춤 제작이 가능합니다."},{"id":"phonecase","cat":"life","name":"힙대폰 케이스","price":"20,000원","minq":"30개 이상","spec":"기업·브랜드·굿즈로 활용 가능하며 기기에 맞춤 디자인 제작이 가능합니다."},{"id":"uniform","cat":"life","name":"단체복","price":"금액문의","minq":"10개 이상","spec":"기업·기관 행사용 단체복으로 로고·디자인을 맞춤 제작할 수 있습니다."},{"id":"sketchbook","cat":"office","name":"스케치북","price":"5,000원","minq":"500개 이상","spec":"색칠하며 OX 퀴즈로 안전 상식을 확인하고, 원하는 주제의 그림을 그릴 수 있도록 구성했습니다.","img":"gift-01.jpg","featured":true},{"id":"note","cat":"office","name":"노트","price":"2,000원","minq":"500개 이상","spec":"표지 디자인을 적용해 맞춤 제작 가능하며, 스티커 등 추가 인쇄가 가능합니다."},{"id":"pen","cat":"office","name":"볼펜","price":"금액문의","minq":"50개 이상","spec":"로고·문구 각인을 통해 맞춤 제작이 가능합니다."},{"id":"thanks-envelope","cat":"office","name":"감사봉투","price":"7,000원","minq":"500개 이상","spec":"행사·기관 상품에 활용될 수 있도록 디자인 요소를 반영해 맞춤 제작 가능합니다."},{"id":"bookmark","cat":"office","name":"책갈피","price":"금액문의","minq":"100개 이상","spec":"판촉·기념품으로 활용하기 좋으며 디자인·문구 맞춤 제작이 가능합니다."},{"id":"sticker","cat":"office","name":"스티커","price":"50원","minq":"500개 이상","spec":"기업·기관 행사 현장에서 제작·활용하기 용이하며 문구·디자인 맞춤 제작이 가능합니다."},{"id":"mousepad","cat":"office","name":"마우스패드","price":"1,500원","minq":"500개 이상","spec":"사무·급식 공간 등에 활용되며 이미지·로고·문구 인쇄 맞춤 제작이 가능합니다."},{"id":"acrylic-nameplate","cat":"office","name":"아크릴 명찰","price":"5,000원","minq":"50개 이상","spec":"행사·기관·사무실 등에서 활용되며 이름·소속 표기 맞춤 제작이 가능합니다."},{"id":"cardwallet","cat":"office","name":"소방차 카드지갑","price":"6,600원","minq":"500개 이상","spec":"소방차가 인쇄된 카드지갑입니다."},{"id":"firetruck-usb","cat":"office","name":"소방차 USB","price":"금액문의","minq":"50개 이상","spec":"소방차 디자인의 USB로 행사 홍보 등에 사용 가능합니다.","note":"로고 스티커 제작 시 최소수량 100개"},{"id":"usb","cat":"office","name":"USB","price":"7,700원","minq":"30개 이상","spec":"사용 목적·기업용으로 활용 가능하며 용량·디자인 맞춤 제작이 가능합니다."},{"id":"metalsticker","cat":"office","name":"메탈풀 스티커","price":"5,000원","minq":"50개 이상","spec":"재질의 완성도가 높아 홍보용 제작 및 맞춤 제작이 가능합니다."},{"id":"ruler","cat":"office","name":"자","price":"5,500원","minq":"50개 이상","spec":"사무·학습용으로 활용 가능하며 눈금 디자인·로고 인쇄 맞춤 제작이 가능합니다."},{"id":"postit","cat":"office","name":"포스트잇","price":"1,500원","minq":"25개 이상","spec":"사무·홍보용으로 활용 가능하며 로고·문구 인쇄 맞춤 제작이 가능합니다."},{"id":"diary","cat":"office","name":"다이어리","price":"17,000원","minq":"10개 이상","spec":"기업·기관 굿즈로 활용 가능하며 표지·내지 구성 맞춤 제작이 가능합니다."},{"id":"highlighter","cat":"office","name":"형광펜","price":"금액문의","minq":"500개 이상","spec":"사무·학습용으로 활용 가능하며 로고 인쇄·맞춤 제작이 가능합니다."},{"id":"stamp","cat":"office","name":"도장","price":"4,500원","minq":"100개 이상","spec":"사무·기념용으로 활용 가능하며 문구·디자인 맞춤 제작이 가능합니다."},{"id":"fire-towel","cat":"safety","name":"화재대피 손수건","price":"금액문의","minq":"100개 이상","spec":"화재 발생 시 연기로부터 호흡을 보호하는 용도로 활용됩니다.","note":"로고 스티커 최소수량 500개 · 추가금액 별도","img":"gift-07.jpg","featured":true},{"id":"firstaid","cat":"safety","name":"구급함","price":"금액문의","minq":"50개 이상","spec":"맞춤 디자인으로 비치할 수 있는 재질 및 종류별 맞춤 제작이 가능합니다."},{"id":"extinguisher","cat":"safety","name":"가정용(차량) 소화기","price":"금액문의","minq":"100개 이상","spec":"가정 및 차량에 비치하여 화재 발생 시 대응하는 용도로 활용되며, 맞춤 디자인 적용이 가능합니다."},{"id":"firepatch","cat":"safety","name":"콘센트 화재진압 소화패치","price":"금액문의","minq":"500개 이상","spec":"문어발 콘센트에 쉽게 부착할 수 있도록 공간마다 부착이 가능한 소화 패치입니다.","note":"로고 스티커 최소수량 500개 · 추가금액 별도","img":"gift-08.jpg","featured":true},{"id":"silver-spoon","cat":"premium","name":"은수저세트","price":"11,000원","minq":"30개 이상","spec":"행사 답례품으로 활용 가능한 구성품으로, 구성 및 포장 디자인을 반영해 맞춤 제작 가능합니다.","img":"gift-09.jpg","featured":true},{"id":"diffuser","cat":"premium","name":"디퓨저","price":"금액문의","minq":"30개 이상","spec":"행사 답례품으로 활용 가능하며 패키지 디자인과 향 적용을 통해 맞춤 제작이 가능합니다.","note":"로고 스티커 최소수량 50개 · 금액 별도"},{"id":"plaque","cat":"premium","name":"감사패","price":"금액문의","minq":"1개 이상","spec":"기관 표창 및 기념 행사에 활용되는 품목으로, 문구와 디자인 요소를 반영해 맞춤 제작 가능합니다.","img":"gift-10.jpg","featured":true},{"id":"retiree-plaque","cat":"premium","name":"퇴직자 명패","price":"21,000원","minq":"1개 이상","spec":"기관 내 퇴직·공로 기념 등으로 활용되는 제품으로, 디자인 적용을 통해 맞춤 제작이 가능합니다."},{"id":"heatwave-kit","cat":"set","name":"폭염안전키트","price":"금액문의","minq":"300개 이상","spec":"여름철 폭염 대비를 위해 구성된 안전 키트로, 현장 상황에 맞게 구성할 수 있는 모듈형 패키지입니다.","opts":"폭염포 · 우양산 · 휴대용 선풍기 · 텀블러 · 쿨스카프 · 쿨토시 · 부채 · 모기기피제 · 모자 등 (구성 선택 가능)","img":"gift-11.jpg","featured":true},{"id":"coldwave-kit","cat":"set","name":"한파안전키트","price":"금액문의","minq":"300개 이상","spec":"겨울철 한파 대비를 위해 구성된 안전 키트로, 보온용품 등 일상 아이템으로 구성됩니다.","opts":"보온 물주머니 · 귀마개 · 넥워머 · 핸드크림 · 핫팩 · 담요 · 내의무 · 텀블러 · 수면양말 등 (구성 선택 가능)","img":"gift-12.jpg","featured":true},{"id":"women-kit","cat":"set","name":"여성안심키트","price":"금액문의","minq":"300개 이상","spec":"일상과 이동 중 발생할 수 있는 위험 상황에 대비하도록 구성된 안전 키트입니다.","opts":"LED 경보기 · 호신용 스프레이 · 핸드폰 집게 · 휴대용 호신용 알람 · 손소독제 · 카드형 톰퍼 · 호루라기 · 손전등 키링 · 구급용품 파우치"},{"id":"disaster-kit","cat":"set","name":"재난안전키트","price":"금액문의","minq":"300개 이상","spec":"재난 발생 시 초기 대응과 안전한 대비를 돕기 위해 필수 안전 용품으로 구성된 키트입니다.","opts":"알미통 · 손선풍 · 일회용 응급세트 · 손세정제 · 호루라기 · 보조배터리 · 손소독제 · 면장갑 · 일회용 마스크 · 화재대피 손수건"},{"id":"fire-kit2","cat":"set","name":"화재안전키트","price":"금액문의","minq":"300개 이상","spec":"화재를 예방하고 초기 상황에서 안전한 대피와 대응을 돕기 위한 안전 용품 구성 키트입니다.","opts":"화재대피 손수건 · 문어발 콘센트 · 화재패치 · 작업용 장갑 · 미니 소화기 · 일회용 마스크 등"}]};
+  var giftCat = 'pick';
+  function giftCatLabel(k){
+    if (k === 'pick') return '추천';
+    if (k === 'all') return '전체';
+    for (var i = 0; i < GIFT.categories.length; i++) if (GIFT.categories[i].key === k) return GIFT.categories[i].label;
+    return k;
+  }
+  function giftItem(id){ for (var i = 0; i < GIFT.items.length; i++) if (GIFT.items[i].id === id) return GIFT.items[i]; return null; }
+  function giftCard(it){
+    var img = it.img ? '<figure><img src="assets/' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"></figure>' : '';
+    return '<button type="button" class="g-card' + (it.img ? '' : ' textonly') + '" data-gift="' + esc(it.id) + '">' + img +
+      '<span class="g-body"><span class="g-cat">' + esc(giftCatLabel(it.cat)) + '</span>' +
+      '<span class="g-name">' + esc(it.name) + '</span>' +
+      '<span class="g-price">' + esc(it.price) + '</span>' +
+      '<span class="g-min">최소수량 ' + esc(it.minq) + '</span>' +
+      '<span class="g-spec">' + esc(it.spec) + '</span>' +
+      '<span class="g-more">자세히 보기 →</span></span></button>';
+  }
+  function giftHTML(){
+    return '<div class="gift-wrap"><div class="gift-head"><p class="gift-k">CHANGJOIN GIFT</p>' +
+      '<h1 class="gift-h">특별한 교구, 인쇄물, 홍보상품을 한눈에.</h1>' +
+      '<p class="gift-sub">창조인 브랜드마케팅팀이 기획·디자인·제작까지 맡는 맞춤 기프트 라인업. 사양과 수량에 맞춰 상담해 드립니다.</p></div>' +
+      '<div class="gift-bar"><div class="gift-filters" id="giftFilters" role="tablist" aria-label="기프트 카테고리"></div><p class="gift-count" id="giftCount"></p></div>' +
+      '<div class="gift-grid" id="giftGrid"></div></div>';
+  }
+  function renderGift(){
+    var box = $('#giftFilters'), grid = $('#giftGrid'), cnt = $('#giftCount');
+    if (!box || !grid) return;
+    var tabs = [['pick', '추천'], ['all', '전체']];
+    GIFT.categories.forEach(function(c){ tabs.push([c.key, c.label]); });
+    box.innerHTML = tabs.map(function(t){ return '<button type="button" class="gift-filter" role="tab" data-gcat="' + esc(t[0]) + '">' + esc(t[1]) + '</button>'; }).join('');
+    Array.prototype.forEach.call(box.querySelectorAll('.gift-filter'), function(b){
+      var on = b.getAttribute('data-gcat') === giftCat;
+      b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+    });
+    var list = GIFT.items.filter(function(it){ return giftCat === 'pick' ? !!it.featured : (giftCat === 'all' ? true : it.cat === giftCat); });
+    grid.innerHTML = list.map(giftCard).join('');
+    if (cnt) cnt.textContent = list.length + '개 제품';
+  }
+  function v3OpenGift(id){
+    var it = giftItem(id); if (!it) return;
+    var m = document.getElementById('giftModal');
+    if (!m) { m = document.createElement('div'); m.id = 'giftModal'; m.className = 'g-modal'; m.setAttribute('role', 'dialog'); m.setAttribute('aria-modal', 'true'); document.body.appendChild(m); }
+    m.innerHTML = '<div class="g-modal-panel"><button type="button" class="g-modal-close" aria-label="닫기">✕</button><div class="g-detail">' + (it.img ? '<figure class="g-detail-fig"><img src="assets/' + esc(it.img) + '" alt="' + esc(it.name) + '"></figure>' : '') +
+      '<div class="g-detail-body"><p class="g-cat">' + esc(giftCatLabel(it.cat)) + '</p>' +
+      '<h2 class="g-detail-h">' + esc(it.name) + '</h2>' +
+      '<p class="g-detail-price">' + esc(it.price) + '</p>' +
+      '<dl class="g-detail-dl"><div><dt>최소수량</dt><dd>' + esc(it.minq) + '</dd></div>' +
+      (it.note ? '<div><dt>특이사항</dt><dd>' + esc(it.note) + '</dd></div>' : '') +
+      (it.opts ? '<div><dt>구성</dt><dd>' + esc(it.opts) + '</dd></div>' : '') + '</dl>' +
+      '<p class="g-detail-spec">' + esc(it.spec) + '</p>' +
+      '<p class="g-detail-cta"><a href="#/contact" data-gift-close>기프트 문의하기 →</a></p></div></div></div>';
+    m.hidden = false;
+    var cb = m.querySelector('.g-modal-close'); if (cb) cb.focus();
+  }
+  document.addEventListener('click', function(e){
+    var t = e.target;
+    if (t.closest && t.closest('[data-gift-close]')) { var mg = document.getElementById('giftModal'); if (mg) mg.hidden = true; return; }
+    if (t.closest && t.closest('.g-modal-close')) { var m = document.getElementById('giftModal'); if (m) m.hidden = true; return; }
+    if (t.id === 'giftModal') { t.hidden = true; return; }
+    var f = t.closest ? t.closest('.gift-filter') : null;
+    if (f) { giftCat = f.getAttribute('data-gcat'); renderGift(); return; }
+    var c = t.closest ? t.closest('[data-gift]') : null;
+    if (c) { v3OpenGift(c.getAttribute('data-gift')); return; }
+  });
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape') { var m = document.getElementById('giftModal'); if (m) m.hidden = true; }
+  });
+
   bindStatic();
   render(false);
 })();

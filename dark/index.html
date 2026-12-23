@@ -197,7 +197,6 @@ body.menu-open #menu{opacity:1; visibility:visible;}
 .plate.solo img{max-height:82vh;}
 .case-gallery{padding:0 var(--pad);}
 .plate.cut{width:100%; max-width:1200px; margin:0; box-shadow:0 0 0 1px rgba(255,255,255,.055);}
-.plate-kind{position:absolute; top:10px; left:10px; z-index:3; font-family:var(--sans); font-size:12.5px; font-weight:600; letter-spacing:.01em; line-height:1.25; color:#f5f5f5; background:rgba(0,0,0,.74); border:1px solid rgba(255,255,255,.30); padding:5px 9px; border-radius:2px; pointer-events:none;}
 .plate.cut img{width:100%; height:auto; max-height:none; object-fit:contain;}
 .case-notes{
   max-width:var(--maxw); margin:clamp(44px, 6vw, 92px) auto 0; padding:clamp(40px, 5.4vw, 88px) var(--pad);
@@ -639,8 +638,7 @@ body.admin-mode{padding-top:0; background:#000;}
 .cf-field input::placeholder, .cf-field textarea::placeholder{ color:#8f8f8f; }
 .submit{ font-family:var(--sans); font-size:15px; font-weight:600; letter-spacing:-.01em; }
 
-/* 푸터: 연출 이미지 고지 */
-.ft-note{ margin-top:12px; font-size:12px; line-height:1.6; color:#8a8a8a; }
+
 
 @media (max-width: 860px){
   :root{ --hh:56px; }
@@ -682,6 +680,48 @@ body.admin-mode{padding-top:0; background:#000;}
   *,*::before,*::after{animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; scroll-behavior:auto !important;}
   .js .reveal{opacity:1; transform:none;}
 }
+
+/* ── GIFT VIEW ── */
+.gift-head{padding:clamp(36px,6.4vw,104px) var(--pad) clamp(18px,2.4vw,38px); max-width:var(--maxw); margin:0 auto;}
+.gift-k{font-family:var(--latin); font-size:11px; letter-spacing:.18em; color:#8a8a8a; text-transform:uppercase;}
+.gift-h{margin-top:14px; font-family:var(--sans); font-weight:700; font-size:clamp(26px,3.4vw,56px); letter-spacing:-.03em; line-height:1.16; color:#fff;}
+.gift-sub{margin-top:16px; max-width:64ch; font-size:14.5px; line-height:1.7; color:#9a9a9a;}
+.gift-bar{display:flex; flex-wrap:wrap; gap:10px 24px; align-items:center; justify-content:space-between; padding:0 var(--pad) 18px; max-width:var(--maxw); margin:0 auto; border-bottom:1px solid rgba(255,255,255,.1);}
+.gift-filters{display:flex; flex-wrap:wrap; gap:2px 18px;}
+.gift-filter{min-height:44px; padding:0 2px; background:none; border:0; border-bottom:1px solid transparent; color:#8a8a8a; font-family:var(--sans); font-size:14px; cursor:pointer;}
+.gift-filter:hover{color:#fff;}
+.gift-filter.active{color:#fff; border-bottom-color:var(--accent);}
+.gift-count{font-size:12.5px; color:#7a7a7a;}
+.gift-grid{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:clamp(14px,1.4vw,24px) clamp(8px,.9vw,14px); padding:26px var(--pad) clamp(64px,6.6vw,110px); max-width:var(--maxw); margin:0 auto;}
+.g-card{display:flex; flex-direction:column; align-items:stretch; text-align:left; background:#0b0b0b; border:1px solid rgba(255,255,255,.1); color:inherit; cursor:pointer; padding:0; font:inherit; transition:border-color .2s;}
+.g-card:hover{border-color:rgba(255,255,255,.4);}
+.g-card figure{margin:0; aspect-ratio:4/3; overflow:hidden; background:#111;}
+.g-card figure img{width:100%; height:100%; object-fit:cover; display:block;}
+.g-body{display:flex; flex-direction:column; gap:5px; padding:13px 15px 17px;}
+.g-cat{font-family:var(--latin); font-size:10.5px; letter-spacing:.13em; color:#8a8a8a; text-transform:uppercase;}
+.g-name{font-family:var(--sans); font-weight:600; font-size:16px; letter-spacing:-.01em; line-height:1.3; color:#fff;}
+.g-price{font-family:var(--latin); font-size:15px; color:#fff;}
+.g-min{font-size:12.5px; color:#8a8a8a;}
+.g-spec{font-size:13px; line-height:1.55; color:#9a9a9a; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden;}
+.g-more{margin-top:5px; font-size:12px; color:var(--accent);}
+.g-card.textonly{background:transparent;}
+.g-card.textonly .g-body{padding-top:18px;}
+.g-detail{display:grid; grid-template-columns:minmax(0,1.05fr) minmax(0,1fr); gap:clamp(16px,2vw,30px);}
+.g-detail-fig{margin:0; background:#111; aspect-ratio:4/3; overflow:hidden;}
+.g-detail-fig img{width:100%; height:100%; object-fit:cover; display:block;}
+.g-detail-h{font-family:var(--sans); font-weight:700; font-size:clamp(22px,2.4vw,32px); letter-spacing:-.02em; line-height:1.25; color:#fff; margin:6px 0 8px;}
+.g-detail-price{font-family:var(--latin); font-size:20px; color:#fff; margin:0 0 14px;}
+.g-detail-dl{margin:0 0 14px; display:grid; gap:8px;}
+.g-detail-dl div{display:grid; grid-template-columns:76px minmax(0,1fr); gap:10px;}
+.g-detail-dl dt{font-size:12px; color:#8a8a8a; padding-top:2px;}
+.g-detail-dl dd{margin:0; font-size:13.5px; line-height:1.55; color:#d6d6d6;}
+.g-detail-spec{font-size:14px; line-height:1.7; color:#bdbdbd; margin:0 0 16px;}
+.g-detail-cta{margin:0;}
+.g-detail-cta a{display:inline-flex; align-items:center; min-height:44px; padding:0 18px; border:1px solid rgba(255,255,255,.3); color:#fff; text-decoration:none; font-size:13.5px;}
+.g-detail-cta a:hover{border-color:var(--accent); color:var(--accent);}
+@media (max-width:1100px){ .gift-grid{grid-template-columns:repeat(3,minmax(0,1fr));} }
+@media (max-width:720px){ .gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .g-detail{grid-template-columns:1fr;} }
+
 </style>
 </head>
 <body class="view-home">
@@ -695,6 +735,7 @@ body.admin-mode{padding-top:0; background:#000;}
   </a>
   <nav class="nav" aria-label="주요 메뉴">
     <a href="#/" data-nav="home">Works</a>
+    <a href="#/gift" data-nav="gift">Gift</a>
     <a href="#/about" data-nav="about">About</a>
     <a href="#/contact" data-nav="contact">Contact</a>
     <a class="shop" data-shop href="https://smartstore.naver.com/changjoin_art" target="_blank" rel="noopener">Shop <span aria-hidden="true">↗</span></a>
@@ -708,6 +749,7 @@ body.admin-mode{padding-top:0; background:#000;}
 <div id="menu" aria-hidden="true">
   <nav class="mm-nav" aria-label="모바일 메뉴">
     <a href="#/"><b>Works</b></a>
+    <a href="#/gift"><b>Gift</b></a>
     <a href="#/about"><b>About</b></a>
     <a href="#/contact"><b>Contact</b></a>
     <a class="mm-shop" data-shop href="https://smartstore.naver.com/changjoin_art" target="_blank" rel="noopener"><b>Shop ↗</b></a>
@@ -746,19 +788,33 @@ body.admin-mode{padding-top:0; background:#000;}
     <div class="next-two" id="caseNext"></div>
   </section>
 
+  <!-- ═════════════ GIFT ═════════════ -->
+  <section id="view-gift" class="view">
+    <div class="gift-head">
+      <p class="gift-k">CHANGJOIN GIFT</p>
+      <h1 class="gift-h">특별한 교구, 인쇄물, 홍보상품을 한눈에.</h1>
+      <p class="gift-sub">창조인 브랜드마케팅팀이 기획·디자인·제작까지 맡는 맞춤 기프트 라인업. 사양과 수량에 맞춰 상담해 드립니다.</p>
+    </div>
+    <div class="gift-bar">
+      <div class="gift-filters" id="giftFilters" role="tablist" aria-label="기프트 카테고리"></div>
+      <p class="gift-count" id="giftCount"></p>
+    </div>
+    <div class="gift-grid" id="giftGrid"></div>
+  </section>
+
   <!-- ═════════════ ABOUT ═════════════ -->
   <section id="view-about" class="view">
     <div class="about-hero">
       <p class="about-line">보는 안전에서 느끼는 안전으로.<br>교육 효과를 높이는 콘텐츠와<br>감각적인 디자인을 창조합니다.</p>
-      <p class="about-sub">창조인 아트 — ㈜창조인의 안전 콘텐츠·디자인 스튜디오, 서울</p>
+      <p class="about-sub">창조인 아트 — ㈜창조인 브랜드마케팅팀의 안전 콘텐츠·디자인 스튜디오, 서울</p>
       <div class="about-stats">
-        <div class="stat"><b>27개 작품</b><span>엄선한 대표 실적 — 공간·전시 · 그래픽 · 디지털</span></div>
-        <div class="stat"><b>22개 기관</b><span>관공서·공공기관·기업</span></div>
+        <div class="stat"><b>12개 작품</b><span>맞춤형 공간·전시 · 디지털 프로젝트</span></div>
+        <div class="stat"><b>9개 기관</b><span>관공서·공공기관·기업</span></div>
         <div class="stat"><b>3개 영역</b><span>기획부터 디자인·제작·시공까지</span></div>
       </div>
     </div>
     <figure class="about-photo">
-      <img src="assets/studio.jpg" alt="인쇄 교정물과 작업 테이블이 놓인 작업 공간(연출 이미지)" loading="lazy">
+      <img src="assets/studio.jpg" alt="인쇄 교정물과 작업 테이블이 놓인 작업 공간" loading="lazy">
     </figure>
     <section class="about-sec" aria-labelledby="areasLabel">
       <h2 class="sec-label" id="areasLabel">사업영역</h2>
@@ -783,26 +839,13 @@ body.admin-mode{padding-top:0; background:#000;}
       <ul class="clients">
         <li>서울특별시청</li>
         <li>서울 은평구청</li>
-        <li>서울 성동구청</li>
-        <li>서울 중구청</li>
-        <li>서울 동작구청</li>
-        <li>서울 금천구청</li>
         <li>대구광역시 서구청</li>
-        <li>경기도 하남시</li>
         <li>충청남도 서산시</li>
         <li>강원특별자치도교육청</li>
-        <li>국민건강보험공단</li>
         <li>독거노인종합지원센터</li>
-        <li>세이브더칠드런 × 포스코</li>
-        <li>LG유플러스</li>
-        <li>한화</li>
-        <li>경북 예천소방서</li>
-        <li>경기 송탄소방서</li>
-        <li>장흥소방서</li>
         <li>부천소방서</li>
         <li>포천소방서</li>
         <li>수원소방서</li>
-        <li>안실련(안전생활실천시민연합)</li>
       </ul>
     </section>
   </section>
@@ -1083,6 +1126,7 @@ body.admin-mode{padding-top:0; background:#000;}
       <a href="#/" aria-label="창조인 아트 — 홈"><img class="ft-logo" src="assets/logo-white.png" alt="CHANGJOIN ART" width="1593" height="162"></a>
       <nav class="ft-nav" aria-label="푸터 메뉴">
         <a href="#/">Works</a>
+        <a href="#/gift">Gift</a>
         <a href="#/about">About</a>
         <a href="#/contact">Contact</a>
         <a data-shop href="https://smartstore.naver.com/changjoin_art" target="_blank" rel="noopener">Shop ↗</a>
@@ -1090,7 +1134,7 @@ body.admin-mode{padding-top:0; background:#000;}
     </div>
     <div class="ft-grid">
       <div>
-        <h4>Studio</h4>
+        <h4>창조인 브랜드마케팅팀</h4>
         <p class="addr" data-bind="contact_address">서울 금천구 범안로 1126 대륭테크노타운21차 911·912호</p>
       </div>
       <div>
@@ -1099,11 +1143,10 @@ body.admin-mode{padding-top:0; background:#000;}
       </div>
       <div>
         <h4>Family</h4>
-        <p>창조인 · 안전백화점 · 창조인 랩<br>
+        <p>창조인 · 창조인 기프트 · 안전백화점 · 창조인 랩<br>
         <a href="https://www.instagram.com/changjoin119" target="_blank" rel="noopener">Instagram @changjoin119 ↗</a> · <a href="https://blog.naver.com/changjoinkorea" target="_blank" rel="noopener">Naver Blog ↗</a></p>
       </div>
     </div>
-    <p class="ft-note">작품 이미지는 실제 납품·설치 사진(실사), 인쇄·디자인 원고, 납품물을 바탕으로 재현한 연출 목업, 3D 설계 시안으로 구성되어 있습니다. 3D 시안과 제작 과정 이미지는 각 이미지에 표기했으며, 실제와 다를 수 있습니다. 사업명·발주처·계약 정보는 나라장터 공시와 계약·납품 문서 기준입니다.</p>
     <div class="ft-bottom">
       <span class="ft-copy">© 2026 CHANGJOIN ART <a class="foot-admin" href="#/admin">Admin</a></span>
       <span><button type="button" id="privacyBtn2">개인정보처리방침</button></span>
@@ -1121,7 +1164,7 @@ body.admin-mode{padding-top:0; background:#000;}
 
 <script id="static-boot">
 window.__STATIC_DEPLOY__ = true;
-window.initialData = {"budgets":["500만 원 미만","500~1,500만 원","1,500~5,000만 원","5,000만 원 이상","미정"],"categories":[{"key":"space","keywords":"Experience Center · Exhibition · Environmental Graphics","ko":"공간·전시 디자인","label":"Space"},{"key":"graphic","keywords":"Brand · Editorial · Print · Package · Goods","ko":"브랜드·그래픽·편집·패키지","label":"Graphic"},{"key":"digital","keywords":"Film · Motion · Interactive · UI · E-book","ko":"디지털 콘텐츠·영상·인터랙티브","label":"Digital"}],"gallery":["assets/work-342.jpg","assets/work-342-2.jpg","assets/work-342-7.jpg","assets/work-358.jpg","assets/work-358-2.jpg","assets/work-358-3.jpg","assets/work-358-4.jpg","assets/work-375.jpg","assets/work-375-2.jpg","assets/work-375-3.jpg","assets/work-373.jpg","assets/work-373-2.jpg","assets/work-373-3.jpg","assets/work-402.jpg","assets/work-402-2.jpg","assets/work-402-3.jpg","assets/work-374.jpg","assets/work-374-2.jpg","assets/work-374-3.jpg","assets/work-376.jpg","assets/work-376-2.jpg","assets/work-376-3.jpg","assets/work-395.jpg","assets/work-395-2.jpg","assets/work-395-3.jpg","assets/work-401.jpg","assets/work-401-2.jpg","assets/work-401-3.jpg","assets/work-397.jpg","assets/work-397-2.jpg","assets/work-397-3.jpg","assets/work-397-4.jpg","assets/work-299.jpg","assets/work-299-2.jpg","assets/work-298.jpg","assets/work-298-2.jpg","assets/work-298-3.jpg","assets/work-393.jpg","assets/work-393-2.jpg","assets/work-379.jpg","assets/work-379-2.jpg","assets/work-399.jpg","assets/work-399-2.jpg","assets/work-403.jpg","assets/work-403-2.jpg","assets/work-232.jpg","assets/work-232-2.jpg","assets/work-235.jpg","assets/work-235-2.jpg","assets/work-400.jpg","assets/work-400-2.jpg","assets/work-400-3.jpg","assets/work-234.jpg","assets/work-234-2.jpg","assets/work-234-3.jpg","assets/work-231.jpg","assets/work-231-2.jpg","assets/work-332.jpg","assets/work-332-2.jpg","assets/work-240.jpg","assets/work-240-2.jpg","assets/work-377.jpg","assets/work-377-2.jpg","assets/work-223.jpg","assets/work-223-2.jpg","assets/work-223-3.jpg","assets/work-224.jpg","assets/work-224-2.jpg","assets/work-224-3.jpg","assets/work-222.jpg","assets/work-222-2.jpg","assets/work-222-3.jpg","assets/work-222-4.jpg","assets/hero.jpg","assets/studio.jpg"],"ok":true,"settings":{"contact_address":"서울 금천구 범안로 1126 대륭테크노타운21차 911·912호","contact_email":"art@changjoinkorea.kr","contact_phone":"02-6933-8119","cta_body":"프로젝트는 창조인 아트 스튜디오와, 규격 상품은 온라인 스토어에서.","cta_headline":"작은 홍보물부터 큰 캠페인까지.","hero_image":"assets/hero.jpg","hero_slogan":"안전을, 예술로.","hero_subcopy":"보는 안전에서 느끼는 안전으로 — 안전 콘텐츠·디자인 스튜디오, ㈜창조인","manifesto_body":"우리는 재난 현장과 안전체험관에서 10년 가까이 일해 온 ㈜창조인의 디자인 스튜디오입니다. 안전을 어렵게 전하는 대신, 한눈에 읽히고 오래 기억되는 형태로 만듭니다. 기획부터 디자인, 인쇄, 제작, 시공, 결과보고까지 — 한 팀이 끝까지 책임집니다.","manifesto_headline":"현장을 아는 디자인이, 가장 단단한 안전을 만듭니다.","smartstore_url":"https://smartstore.naver.com/changjoin_art"},"statuses":["신규 접수","미팅/검토","견적 발송","수주 완료","보류"],"updated_at":"2026-12-22 16:27","works":[{"category":"space","challenge":"","client":"강원특별자치도교육청","created_at":"2026-12-22 16:27","credits":"Client: 강원특별자치도교육청\nScope: 강원특수교육원(강릉분원) 안전체험관 전시체험물 제작 및 설치\nContract: 나라장터 R26TA0149708202 · 계약일 2026.05.28\nDate: 2026.05\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-342-2.jpg","assets/work-342-7.jpg"],"id":163,"image":"assets/work-342.jpg","outcome":"","overview":"강릉 강원특수교육원(강릉분원) 1층 안전체험관의 전시체험물을 제작·설치했습니다.","solution":"","sort":1,"summary":"전시체험물 제작·설치","team":"공간·전시 디자인","title":"강원특수교육원 안전체험관 전시체험물 제작·설치","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"대구광역시 서구청","created_at":"2026-12-22 16:27","credits":"Client: 대구광역시 서구(대구서구청)\nScope: 서구 안전체험관 전시체험물 제작·설치\nContract: 나라장터 R26TE16507613 · 계약일 2026.07.10\nDate: 2026.09\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-358-2.jpg","assets/work-358-3.jpg","assets/work-358-4.jpg"],"id":164,"image":"assets/work-358.jpg","outcome":"","overview":"평리들마을 커뮤니티센터 3층 서구 안전체험관의 전시체험물을 제작·설치했습니다.","solution":"","sort":2,"summary":"전시체험물 제작·설치","team":"공간·전시 디자인","title":"대구서구청 안전체험관 전시체험물 제작·설치","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"경북 예천소방서","created_at":"2026-12-22 16:27","credits":"Client: 경북 예천소방서\nScope: 구급키트 제작 및 납품\nDate: 2026.06\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-375-2.jpg","assets/work-375-3.jpg"],"id":165,"image":"assets/work-375.jpg","outcome":"","overview":"구급 물품으로 구성된 구급키트를 패키지 형태로 디자인·납품했습니다. 스티커 맞춤 제작이 가능합니다.","solution":"","sort":3,"summary":"구급키트 패키지 제작","team":"브랜드·그래픽 · 패키지","title":"경북 예천소방서 구급키트","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"부천소방서","created_at":"2026-12-22 16:27","credits":"Client: 부천소방서\nScope: VR체험존 벽면 디자인 시공\nDate: 2026.04\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-373-2.jpg","assets/work-373-3.jpg"],"id":166,"image":"assets/work-373.jpg","outcome":"","overview":"부천소방서 VR체험존의 벽면과 주변 가구를 새로 배치해, 체험존이 한눈에 돋보이도록 디자인했습니다.","solution":"","sort":4,"summary":"환경그래픽 · 벽면 디자인","team":"공간·전시 디자인","title":"부천소방서 VR체험존 벽면디자인","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"digital","challenge":"","client":"대구광역시 서구청","created_at":"2026-12-22 16:27","credits":"Client: 대구광역시 서구(대구서구청)\nScope: 프로그램 제작\n공시 참고: 나라장터 R26TE16507613 「서구 안전체험관 전시체험물 제작·설치」 · 계약일 2026.07.10\nDate: 2026.10\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-402-2.jpg","assets/work-402-3.jpg"],"id":167,"image":"assets/work-402.jpg","outcome":"","overview":"서구 안전체험관의 다중운집 인파체험 시뮬레이션 프로그램과 버스 시뮬레이션 프로그램을 제작했습니다.","solution":"","sort":5,"summary":"다중운집·버스 시뮬레이션 프로그램 제작","team":"인터랙티브 미디어","title":"대구서구청 안전체험관 시뮬레이션 프로그램 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"수원소방서","created_at":"2026-12-22 16:27","credits":"Client: 수원소방서 이의119안전센터\nScope: 아크릴 및 시트 시공 · 안전체험관 위치 안내판 디자인\nDate: 2026.06\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-374-2.jpg","assets/work-374-3.jpg"],"id":168,"image":"assets/work-374.jpg","outcome":"","overview":"안내데스크 아크릴 설치와 벽 보호쿠션, 가정용 분전함, 안전체험관 위치 안내판 디자인·설치까지 한 번에 마무리한 환경개선입니다.","solution":"","sort":6,"summary":"아크릴·시트 마감, 위치 안내판 디자인","team":"공간·전시 디자인","title":"수원소방서 이의119안전센터 환경개선","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"세이브더칠드런 x 포스코","created_at":"2026-12-22 16:27","credits":"Client: 세이브더칠드런 x 포스코\nScope: 굿즈 상품 제작\nContract: 포스코X세이브더칠드런 '스틸버디캠페인' 아동안전교육 운영 대행 용역 · 2026.06.02\nDate: 2026.08\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-376-2.jpg","assets/work-376-3.jpg"],"id":169,"image":"assets/work-376.jpg","outcome":"","overview":"포스코 치안안전 캠페인의 곰돌이 캐릭터를 적용한 굿즈와 스케치북, 가방까지 모두 맞춤으로 디자인·제작해 납품했습니다.","solution":"","sort":7,"summary":"캐릭터 굿즈·스케치북·가방 제작","team":"브랜드·그래픽 · 굿즈","title":"포스코 치안안전 굿즈","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"동작구청","created_at":"2026-12-22 16:27","credits":"Client: 서울시 동작구청\nScope: 책자 제작\nDate: 2025.03\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-395-2.jpg","assets/work-395-3.jpg"],"id":170,"image":"assets/work-395.jpg","outcome":"","overview":"동작구민의 화재 예방 및 안전의식 향상을 위해 화재 안전수칙과 대피 요령을 안내하는 맞춤형 리플렛을 디자인·제작 및 납품했습니다.","solution":"","sort":8,"summary":"화재 안전 리플렛 디자인·제작","team":"편집디자인 · 인쇄제작","title":"동작구청 화재 안전 리플렛 제작","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"digital","challenge":"","client":"서산시청","created_at":"2026-12-22 16:27","credits":"Client: 서산시청(서해안안전체험관)\nScope: 프로그램 제작\nDate: 2025.04\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-401-2.jpg","assets/work-401-3.jpg"],"id":171,"image":"assets/work-401.jpg","outcome":"","overview":"서해안 안전체험관의 자전거 체험 프로그램과 종합신고요령 프로그램을 제작했습니다.","solution":"","sort":9,"summary":"자전거 체험·종합신고요령 프로그램 제작","team":"인터랙티브 미디어","title":"서산시청 서해안 안전체험관 프로그램 제작","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"graphic","challenge":"","client":"장흥소방서","created_at":"2026-12-22 16:27","credits":"Client: 장흥소방서\nScope: 책자 제작\nDate: 2026.09\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-397-2.jpg","assets/work-397-3.jpg","assets/work-397-4.jpg"],"id":172,"image":"assets/work-397.jpg","outcome":"","overview":"전통시장 소방차 길 터주기 및 산불 예방을 위한 안전수칙과 행동요령을 안내하는 맞춤형 리플렛을 디자인·제작 및 납품했습니다.","solution":"전통시장 소방차 길 터주기 편과 산불 예방 편으로 구성","sort":10,"summary":"안전 리플렛 디자인·제작","team":"편집디자인 · 인쇄제작","title":"장흥소방서 전통시장 및 산불 안전 리플렛 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"서산시청","created_at":"2026-12-22 16:27","credits":"Client: 충청남도 서산시(서해안안전체험관)\nScope: 체험장비 제작 및 리모델링\n공시 참고: 나라장터 R25TE07203068 「어린이 교통안전체험 버스형 시뮬레이션 제작·설치」 · 계약일 2025.09.08\nDate: 2025.10\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-299-2.jpg"],"id":173,"image":"assets/work-299.jpg","outcome":"","overview":"교통안전체험, 자전거 퀴즈, 보행안전체험 등 안전체험장비를 기획·디자인하고 설치까지 마쳤습니다.","solution":"3D영상연출 및 모션체어 등 동작구현, 환경조성","sort":11,"summary":"안전체험장비 제작·리모델링","team":"공간·전시 디자인","title":"서해안안전체험관 체험장비 제작 및 리모델링","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"space","challenge":"","client":"포천소방서","created_at":"2026-12-22 16:27","credits":"Client: 포천소방서\nScope: 계단 포맥스 시공\nDate: 2025.12\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-298-2.jpg","assets/work-298-3.jpg"],"id":174,"image":"assets/work-298.jpg","outcome":"","overview":"포천안전체험관 내부 계단에 디자인 포맥스를 적용해, 지나치는 공간이 안전 정보를 전하는 환경그래픽으로 바뀌었습니다.","solution":"","sort":12,"summary":"계단 환경그래픽","team":"공간·전시 디자인","title":"포천안전체험관 계단 포맥스 환경그래픽","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"graphic","challenge":"","client":"한화","created_at":"2026-12-22 16:27","credits":"Client: 한화\nScope: 굿즈 상품 제작\n공시 참고: 한화 안전체험행사(2025.11)\nDate: 2025.11\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-393-2.jpg"],"id":175,"image":"assets/work-393.jpg","outcome":"","overview":"화재 발생 시 손수건 활용 방법을 안내하는 맞춤형 손수건을 디자인·제작 및 납품했습니다.","solution":"","sort":13,"summary":"굿즈 상품 제작","team":"브랜드·그래픽 · 굿즈","title":"한화 화재 안전 손수건 제작","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"graphic","challenge":"","client":"안실련","created_at":"2026-12-22 16:27","credits":"Client: 안실련(안전생활실천시민연합)\nScope: 승강기 안전수칙 손수건 제작\nDate: 2026.07\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-379-2.jpg"],"id":176,"image":"assets/work-379.jpg","outcome":"","overview":"안실련(안전생활실천시민연합)의 승강기 안전수칙 손수건을 맞춤 디자인해 납품했습니다.","solution":"","sort":14,"summary":"손수건 디자인·제작","team":"브랜드·그래픽 · 굿즈","title":"안실련 승강기 안전수칙 손수건","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"대구서구청","created_at":"2026-12-22 16:27","credits":"Client: 대구광역시 서구(대구서구청)\nScope: 책자 제작\n공시 참고: 나라장터 R26TE16507613 「서구 안전체험관 전시체험물 제작·설치」 · 계약일 2026.07.10\nDate: 2026.10\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-399-2.jpg"],"id":177,"image":"assets/work-399.jpg","outcome":"","overview":"서구 안전체험관의 주요 시설과 체험 프로그램을 소개하고 이용 안내 및 안전교육 정보를 담은 맞춤형 리플렛을 디자인·제작 및 납품했습니다.","solution":"","sort":15,"summary":"안내 리플렛 디자인·제작","team":"편집디자인 · 인쇄제작","title":"대구서구청 안전체험관 안내 리플렛 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"국민건강보험공단","created_at":"2026-12-22 16:27","credits":"Client: 국민건강보험공단\nScope: 포스터 제작\n공시 참고: 나라장터 「2025년도 안전체험캠프 세잎(Safe)클로버 행사」 · 계약일 2025.06.20\nDate: 2025.06\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-403-2.jpg"],"id":178,"image":"assets/work-403.jpg","outcome":"","overview":"행사 및 캠페인의 주요 내용을 효과적으로 전달하고 홍보하기 위한 맞춤형 포스터를 디자인·제작 및 납품했습니다.","solution":"","sort":16,"summary":"행사 포스터 디자인·제작","team":"편집디자인 · 인쇄제작","title":"국민건강보험공단 안전체험행사 포스터 제작","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"graphic","challenge":"","client":"금천구청","created_at":"2026-12-22 16:27","credits":"Client: 서울 금천구청\nScope: 책자 제작\nDate: 2022.06\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-232-2.jpg"],"id":179,"image":"assets/work-232.jpg","outcome":"","overview":"재난행동요령에 맞는 표지 디자인과 신뢰를 더하는 기획을 결합해, 정보 전달력과 완성도를 높인 책자를 제작했습니다.","solution":"","sort":17,"summary":"재난행동요령 안내 책자 디자인·제작","team":"편집디자인 · 인쇄제작","title":"금천구청 재난행동요령 안내 책자","updated_at":"2026-12-22 16:27","year":"2022"},{"category":"graphic","challenge":"","client":"중구청","created_at":"2026-12-22 16:27","credits":"Client: 서울 중구청\nScope: 달력 제작\nDate: 2022.12\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-235-2.jpg"],"id":180,"image":"assets/work-235.jpg","outcome":"","overview":"서울 중구청의 2023년형 안전 달력을 2022년 12월에 제작·납품했습니다. 달력 뒷면과 여유 공간에는 안전상황에 관련된 정보를 담았습니다.","solution":"","sort":18,"summary":"안전 달력 디자인·제작","team":"편집디자인 · 인쇄제작","title":"중구청 안전 달력 홍보물 제작","updated_at":"2026-12-22 16:27","year":"2022"},{"category":"graphic","challenge":"","client":"LG유플러스","created_at":"2026-12-22 16:27","credits":"Client: LG유플러스\nScope: 키트 맞춤제작\nDate: 2026.11\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-400-2.jpg","assets/work-400-3.jpg"],"id":181,"image":"assets/work-400.jpg","outcome":"","overview":"안전체험행사 참여자를 위한 티셔츠, 조별 명찰, 사원증 등 다양한 구성품을 포함한 맞춤형 웰컴키트를 디자인·제작 및 납품했습니다.","solution":"","sort":19,"summary":"웰컴키트 디자인·제작","team":"브랜드·그래픽 · 패키지","title":"LG유플러스 안전체험행사 웰컴키트 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"하남시","created_at":"2026-12-22 16:27","credits":"Client: 경기도 하남시(하남 안전체험관)\nScope: 스케치북 제작\nDate: 2022.01\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-234-2.jpg","assets/work-234-3.jpg"],"id":182,"image":"assets/work-234.jpg","outcome":"","overview":"하남시 안전체험관의 홍보 목적 스케치북을 디자인·제작했습니다.","solution":"","sort":20,"summary":"안전 종합 스케치북 디자인·제작","team":"편집디자인 · 인쇄제작","title":"경기도 하남 안전체험관 안전 종합 스케치북","updated_at":"2026-12-22 16:27","year":"2022"},{"category":"graphic","challenge":"","client":"독거노인종합지원센터","created_at":"2026-12-22 16:27","credits":"Client: 독거노인종합지원센터\nScope: 리플렛 제작\nDate: 2024\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-231-2.jpg"],"id":183,"image":"assets/work-231.jpg","outcome":"","overview":"1인 가구 어르신들을 위한 안전교육 리플렛을 제작했으며, 생활안전과 주거 안전에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":21,"summary":"어르신 안전 리플렛 디자인·제작","team":"편집디자인 · 인쇄제작","title":"독거노인종합지원센터 1인가구 어르신 안전 리플렛","updated_at":"2026-12-22 16:27","year":"2024"},{"category":"graphic","challenge":"","client":"송탄소방서","created_at":"2026-12-22 16:27","credits":"Client: 송탄소방서\nScope: 전기화재예방키트 제작 및 납품\nDate: 2026.02\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-332-2.jpg"],"id":184,"image":"assets/work-332.jpg","outcome":"","overview":"전기화재 예방 물품으로 구성된 키트를 패키지 형태로 디자인·납품했습니다. 스티커 맞춤 제작이 가능합니다.","solution":"","sort":22,"summary":"전기화재예방키트 패키지 제작","team":"브랜드·그래픽 · 패키지","title":"송탄소방서 전기화재예방키트","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"graphic","challenge":"","client":"성동구청","created_at":"2026-12-22 16:27","credits":"Client: 서울 성동구청\nScope: 포스트잇 제작\nDate: 2024\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-240-2.jpg"],"id":185,"image":"assets/work-240.jpg","outcome":"","overview":"성동구청 [우리동네 주무관 명함] 포스트잇을 디자인·제작했습니다.","solution":"","sort":23,"summary":"명함 포스트잇 디자인·제작","team":"편집디자인 · 인쇄제작","title":"서울 성동구청 우리동네 주무관 명함 포스트잇","updated_at":"2026-12-22 16:27","year":"2024"},{"category":"digital","challenge":"","client":"강원특별자치도교육청","created_at":"2026-12-22 16:27","credits":"Client: 강원특별자치도교육청\nScope: 안내 프로그램 · 체험존 교육 영상\n공시 참고: 나라장터 R26TA0149708202 「강원특수교육원(강릉분원) 안전체험관 전시체험물 제작 및 설치」 · 계약일 2026.05.28\nDate: 2026.05\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-377-2.jpg"],"id":186,"image":"assets/work-377.jpg","outcome":"","overview":"강원특별자치도교육청 안전체험관의 안내 프로그램과 체험존 교육 영상을 제작했습니다.","solution":"","sort":24,"summary":"안내·체험존 교육 영상 제작","team":"디지털 콘텐츠 · 영상","title":"강원특별자치도교육청 안전체험관 영상 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"digital","challenge":"","client":"서울시청","created_at":"2026-12-22 16:27","credits":"Client: 서울특별시청\nScope: 미디어 제작\nDate: 2024.12\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-223-2.jpg","assets/work-223-3.jpg"],"id":187,"image":"assets/work-223.jpg","outcome":"","overview":"서울시청 지역축제 안전관리요원들을 위한 안전교육 영상으로, 지역축제 현장 안전에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":25,"summary":"지역축제장 안전관리요원 교육영상","team":"디지털 콘텐츠 · 영상","title":"서울시청 지역축제장 안전관리요원 영상","updated_at":"2026-12-22 16:27","year":"2024"},{"category":"digital","challenge":"","client":"은평구청","created_at":"2026-12-22 16:27","credits":"Client: 서울 은평구청\nScope: 미디어 제작\nDate: 2024.11\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-224-2.jpg","assets/work-224-3.jpg"],"id":188,"image":"assets/work-224.jpg","outcome":"","overview":"한파 시 안전을 위한 안전교육 영상으로, 각종 안전상황에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":26,"summary":"한파 안전교육 영상","team":"디지털 콘텐츠 · 영상","title":"은평구청 한파 안전교육 영상","updated_at":"2026-12-22 16:27","year":"2024"},{"category":"digital","challenge":"","client":"독거노인종합지원센터","created_at":"2026-12-22 16:27","credits":"Client: 독거노인종합지원센터\nScope: 미디어 제작\nDate: 2024\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-222-2.jpg","assets/work-222-3.jpg","assets/work-222-4.jpg"],"id":189,"image":"assets/work-222.jpg","outcome":"","overview":"1인 가구 어르신들을 위한 안전교육 영상으로, 생활 안전과 주거 안전에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":27,"summary":"어르신 안전교육 영상","team":"디지털 콘텐츠 · 영상","title":"독거노인종합지원센터 1인가구 어르신 안전교육 영상","updated_at":"2026-12-22 16:27","year":"2024"}]};
+window.initialData = {"budgets":["500만 원 미만","500~1,500만 원","1,500~5,000만 원","5,000만 원 이상","미정"],"categories":[{"key":"space","keywords":"Experience Center · Exhibition · Environmental Graphics","ko":"공간·전시 디자인","label":"Space"},{"key":"digital","keywords":"Film · Motion · Interactive · UI · E-book","ko":"디지털 콘텐츠·영상·인터랙티브","label":"Digital"}],"gallery":["assets/work-342.jpg","assets/work-342-2.jpg","assets/work-342-7.jpg","assets/work-358.jpg","assets/work-358-2.jpg","assets/work-358-3.jpg","assets/work-358-4.jpg","assets/work-373.jpg","assets/work-373-2.jpg","assets/work-373-3.jpg","assets/work-402.jpg","assets/work-402-2.jpg","assets/work-402-3.jpg","assets/work-374.jpg","assets/work-374-2.jpg","assets/work-374-3.jpg","assets/work-374-4.jpg","assets/work-401.jpg","assets/work-401-2.jpg","assets/work-401-3.jpg","assets/work-401-4.jpg","assets/work-401-5.jpg","assets/work-401-6.jpg","assets/work-299.jpg","assets/work-299-2.jpg","assets/work-298.jpg","assets/work-298-2.jpg","assets/work-298-3.jpg","assets/work-377.jpg","assets/work-377-2.jpg","assets/work-223.jpg","assets/work-223-2.jpg","assets/work-223-3.jpg","assets/work-224.jpg","assets/work-224-2.jpg","assets/work-224-3.jpg","assets/work-222.jpg","assets/work-222-2.jpg","assets/work-222-3.jpg","assets/work-222-4.jpg","assets/hero.jpg","assets/studio.jpg"],"ok":true,"settings":{"contact_address":"서울 금천구 범안로 1126 대륭테크노타운21차 911·912호","contact_email":"art@changjoinkorea.kr","contact_phone":"02-6933-8119","cta_body":"프로젝트는 창조인 브랜드마케팅팀과, 규격 상품은 온라인 스토어에서.","cta_headline":"작은 홍보물부터 큰 캠페인까지.","hero_image":"assets/hero.jpg","hero_slogan":"안전을, 예술로.","hero_subcopy":"보는 안전에서 느끼는 안전으로 — ㈜창조인 브랜드마케팅팀","manifesto_body":"우리는 재난 현장과 안전체험관에서 10년 가까이 일해 온 ㈜창조인 브랜드마케팅팀입니다. 창조인 아트와 창조인 기프트의 디자인과 콘텐츠를 맡고 있습니다. 안전을 어렵게 전하는 대신, 한눈에 읽히고 오래 기억되는 형태로 만듭니다. 기획부터 디자인, 인쇄, 제작, 시공, 결과보고까지 — 한 팀이 끝까지 책임집니다.","manifesto_headline":"현장을 아는 디자인이, 가장 단단한 안전을 만듭니다.","smartstore_url":"https://smartstore.naver.com/changjoin_art"},"statuses":["신규 접수","미팅/검토","견적 발송","수주 완료","보류"],"updated_at":"2026-12-23 10:55","works":[{"category":"space","challenge":"","client":"강원특별자치도교육청","created_at":"2026-12-22 16:27","credits":"Client: 강원특별자치도교육청\nScope: 강원특수교육원(강릉분원) 안전체험관 전시체험물 제작 및 설치\nContract: 나라장터 R26TA0149708202 · 계약일 2026.05.28\nDate: 2026.05\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-342-2.jpg","assets/work-342-7.jpg"],"id":163,"image":"assets/work-342.jpg","outcome":"","overview":"강릉 강원특수교육원(강릉분원) 1층 안전체험관의 전시체험물을 제작·설치했습니다.","solution":"","sort":1,"summary":"전시체험물 제작·설치","team":"공간·전시 디자인","title":"강원특수교육원 안전체험관 전시체험물 제작·설치","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"대구광역시 서구청","created_at":"2026-12-22 16:27","credits":"Client: 대구광역시 서구(대구서구청)\nScope: 서구 안전체험관 전시체험물 제작·설치\nContract: 나라장터 R26TE16507613 · 계약일 2026.07.10\nDate: 2026.09\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-358-2.jpg","assets/work-358-3.jpg","assets/work-358-4.jpg"],"id":164,"image":"assets/work-358.jpg","outcome":"","overview":"평리들마을 커뮤니티센터 3층 서구 안전체험관의 전시체험물을 제작·설치했습니다.","solution":"","sort":2,"summary":"전시체험물 제작·설치","team":"공간·전시 디자인","title":"대구서구청 안전체험관 전시체험물 제작·설치","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"부천소방서","created_at":"2026-12-22 16:27","credits":"Client: 부천소방서\nScope: VR체험존 벽면 디자인 시공\nDate: 2026.04\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-373-2.jpg","assets/work-373-3.jpg"],"id":166,"image":"assets/work-373.jpg","outcome":"","overview":"부천소방서 VR체험존의 벽면과 주변 가구를 새로 배치해, 체험존이 한눈에 돋보이도록 디자인했습니다.","solution":"","sort":4,"summary":"환경그래픽 · 벽면 디자인","team":"공간·전시 디자인","title":"부천소방서 VR체험존 벽면디자인","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"digital","challenge":"","client":"대구광역시 서구청","created_at":"2026-12-22 16:27","credits":"Client: 대구광역시 서구(대구서구청)\nScope: 프로그램 제작\n공시 참고: 나라장터 R26TE16507613 「서구 안전체험관 전시체험물 제작·설치」 · 계약일 2026.07.10\nDate: 2026.10\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-402-2.jpg","assets/work-402-3.jpg"],"id":167,"image":"assets/work-402.jpg","outcome":"","overview":"서구 안전체험관의 다중운집 인파체험 시뮬레이션 프로그램과 버스 시뮬레이션 프로그램을 제작했습니다.","solution":"","sort":5,"summary":"다중운집·버스 시뮬레이션 프로그램 제작","team":"인터랙티브 미디어","title":"대구서구청 안전체험관 시뮬레이션 프로그램 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"space","challenge":"","client":"수원소방서","created_at":"2026-12-22 16:27","credits":"Client: 수원소방서 이의119안전센터\nScope: 아크릴 및 시트 시공 · 안전체험관 위치 안내판 디자인\nDate: 2026.06\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-374-2.jpg","assets/work-374-3.jpg","assets/work-374-4.jpg"],"id":168,"image":"assets/work-374.jpg","outcome":"","overview":"안내데스크 아크릴 설치와 벽 보호쿠션, 가정용 분전함, 안전체험관 위치 안내판 디자인·설치까지 한 번에 마무리한 환경개선입니다.","solution":"","sort":6,"summary":"아크릴·시트 마감, 위치 안내판 디자인","team":"공간·전시 디자인","title":"수원소방서 이의119안전센터 환경개선","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"digital","challenge":"","client":"서산시청","created_at":"2026-12-22 16:27","credits":"Client: 서산시청(서해안안전체험관)\nScope: 프로그램 제작\nDate: 2025.04\nDesign & Production: ㈜창조인","featured":true,"gallery":["assets/work-401-2.jpg","assets/work-401-3.jpg","assets/work-401-4.jpg","assets/work-401-5.jpg","assets/work-401-6.jpg"],"id":171,"image":"assets/work-401.jpg","outcome":"","overview":"서해안 안전체험관의 자전거 체험 프로그램과 종합신고요령 프로그램을 제작했습니다.","solution":"","sort":9,"summary":"자전거 체험·종합신고요령 프로그램 제작","team":"인터랙티브 미디어","title":"서산시청 서해안 안전체험관 프로그램 제작","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"space","challenge":"","client":"서산시청","created_at":"2026-12-22 16:27","credits":"Client: 충청남도 서산시(서해안안전체험관)\nScope: 체험장비 제작 및 리모델링\n공시 참고: 나라장터 R25TE07203068 「어린이 교통안전체험 버스형 시뮬레이션 제작·설치」 · 계약일 2025.09.08\nDate: 2025.10\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-299-2.jpg"],"id":173,"image":"assets/work-299.jpg","outcome":"","overview":"교통안전체험, 자전거 퀴즈, 보행안전체험 등 안전체험장비를 기획·디자인하고 설치까지 마쳤습니다.","solution":"3D 영상과 모션체어 등 동작 구현, 환경 조성","sort":11,"summary":"안전체험장비 제작·리모델링","team":"공간·전시 디자인","title":"서해안안전체험관 체험장비 제작 및 리모델링","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"space","challenge":"","client":"포천소방서","created_at":"2026-12-22 16:27","credits":"Client: 포천소방서\nScope: 계단 포맥스 시공\nDate: 2025.12\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-298-2.jpg","assets/work-298-3.jpg"],"id":174,"image":"assets/work-298.jpg","outcome":"","overview":"포천안전체험관 내부 계단에 디자인 포맥스를 적용해, 지나치는 공간이 안전 정보를 전하는 환경그래픽으로 바뀌었습니다.","solution":"","sort":12,"summary":"계단 환경그래픽","team":"공간·전시 디자인","title":"포천안전체험관 계단 포맥스 환경그래픽","updated_at":"2026-12-22 16:27","year":"2025"},{"category":"digital","challenge":"","client":"강원특별자치도교육청","created_at":"2026-12-22 16:27","credits":"Client: 강원특별자치도교육청\nScope: 안내 프로그램 · 체험존 교육 영상\n공시 참고: 나라장터 R26TA0149708202 「강원특수교육원(강릉분원) 안전체험관 전시체험물 제작 및 설치」 · 계약일 2026.05.28\nDate: 2026.05\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-377-2.jpg"],"id":186,"image":"assets/work-377.jpg","outcome":"","overview":"강원특별자치도교육청 안전체험관의 안내 프로그램과 체험존 교육 영상을 제작했습니다.","solution":"","sort":24,"summary":"안내·체험존 교육 영상 제작","team":"디지털 콘텐츠 · 영상","title":"강원특별자치도교육청 안전체험관 영상 제작","updated_at":"2026-12-22 16:27","year":"2026"},{"category":"digital","challenge":"","client":"서울시청","created_at":"2026-12-22 16:27","credits":"Client: 서울특별시청\nScope: 미디어 제작\nDate: 2024.12\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-223-2.jpg","assets/work-223-3.jpg"],"id":187,"image":"assets/work-223.jpg","outcome":"","overview":"서울시청 지역축제 안전관리요원들을 위한 안전교육 영상으로, 지역축제 현장 안전에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":25,"summary":"지역축제장 안전관리요원 교육영상","team":"디지털 콘텐츠 · 영상","title":"서울시청 지역축제장 안전관리요원 영상","updated_at":"2026-12-22 16:27","year":"2024"},{"category":"digital","challenge":"","client":"은평구청","created_at":"2026-12-22 16:27","credits":"Client: 서울 은평구청\nScope: 미디어 제작\nDate: 2024.11\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-224-2.jpg","assets/work-224-3.jpg"],"id":188,"image":"assets/work-224.jpg","outcome":"","overview":"한파 시 안전을 위한 안전교육 영상으로, 각종 안전상황에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":26,"summary":"한파 안전교육 영상","team":"디지털 콘텐츠 · 영상","title":"은평구청 한파 안전교육 영상","updated_at":"2026-12-22 16:27","year":"2024"},{"category":"digital","challenge":"","client":"독거노인종합지원센터","created_at":"2026-12-22 16:27","credits":"Client: 독거노인종합지원센터\nScope: 미디어 제작\nDate: 2024\nDesign & Production: ㈜창조인","featured":false,"gallery":["assets/work-222-2.jpg","assets/work-222-3.jpg","assets/work-222-4.jpg"],"id":189,"image":"assets/work-222.jpg","outcome":"","overview":"1인 가구 어르신들을 위한 안전교육 영상으로, 생활 안전과 주거 안전에 대한 주의사항을 알기 쉽게 담았습니다.","solution":"","sort":27,"summary":"어르신 안전교육 영상","team":"디지털 콘텐츠 · 영상","title":"독거노인종합지원센터 1인가구 어르신 안전교육 영상","updated_at":"2026-12-22 16:27","year":"2024"}]};
 (function () {
   window.fetch = function (path) {
     var url = String(path == null ? '' : path);
@@ -1211,6 +1254,67 @@ function closeModal() {
   $('#modal').classList.remove('open');
   document.body.classList.remove('no-scroll');
 }
+
+/* ───────────────────────────── gift ───────────────────────────── */
+const GIFT = {"categories":[{"key":"edu","label":"교육·홍보상품","en":"Education"},{"key":"print","label":"인쇄물","en":"Print"},{"key":"life","label":"생활 잡화·의류","en":"Lifestyle"},{"key":"office","label":"사무·문구","en":"Office"},{"key":"safety","label":"안전용품","en":"Safety"},{"key":"premium","label":"프리미엄","en":"Premium"},{"key":"set","label":"세트상품","en":"Set"}],"items":[{"id":"cpr-green","cat":"edu","name":"CPR 교육 풍선 (초록이)","price":"8,800원","minq":"500개 이상","spec":"가슴압박 시 소리가 나는 CPR 풍선으로, 라텍스 재질이라 내구성이 우수합니다.","note":"로고 스티커 최소수량 500개 · 금액 별도","img":"gift-02.jpg","featured":true},{"id":"cpr-heart","cat":"edu","name":"CPR 교육 풍선 (심장이)","price":"9,800원","minq":"500개 이상","spec":"[초록이]와 사양이 동일하며 기능이 추가된 모델입니다. 흉골에서 검상돌기 3/4지점을 압박하면 음향효과로 압박 위치를 정확하게 교육할 수 있습니다.","note":"로고 스티커 최소수량 500개 · 금액 별도"},{"id":"worksheet","cat":"edu","name":"워크지","price":"4,000원","minq":"1,000개 이상","spec":"안전에 대해 이해하고 위급 상황 발생 시 행동요령을 배울 수 있는 워크지입니다.","img":"gift-04.jpg","featured":true},{"id":"block-ring","cat":"edu","name":"소방관·경찰관 블럭 열쇠고리","price":"금액문의","minq":"500개 이상","spec":"블록을 조립해 소방관의 역할과 화재안전을 이해하는 블럭 열쇠고리입니다."},{"id":"diy-truck","cat":"edu","name":"소방차 DIY 풍선 (종이타입)","price":"12,000원","minq":"500개 이상","spec":"직접 조립하며 소방차의 구조와 활동 과정을 배우는 소방차 DIY 키트입니다."},{"id":"diy-car","cat":"edu","name":"소방차·경찰차 DIY 풍선","price":"12,000원","minq":"500개 이상","spec":"소방차와 경찰차 그림을 직접 그리고 꾸며 보는 DIY 체험 교구입니다."},{"id":"fire-kit","cat":"edu","name":"화재안전 체험교육 키트","price":"14,000원","minq":"500개 이상","spec":"화재 및 소화기 종합 교육이 가능한 체험교육 키트로, 지시압력계 설명부터 소화기 봉인줄을 끊는 힘까지 체험할 수 있습니다.","note":"구성품 개별 구매 가능 · 로고 스티커 최소수량 500개 · 금액 별도","opts":"지시압력계 스티커 · 소화기 봉인줄 · 불모양컵 타겟 · 소화기 지급통","img":"gift-03.jpg","featured":true},{"id":"banner","cat":"print","name":"행사 안내 현수막","price":"88,000원~","minq":"1개 이상","spec":"사이즈 및 요구사항에 따라 가격 변동이 가능합니다."},{"id":"namecard","cat":"print","name":"명함","price":"30원","minq":"500개 이상","spec":"정보 구성과 디자인 적용을 통해 맞춤 제작 가능합니다."},{"id":"calendar","cat":"print","name":"캘린더","price":"6,600원","minq":"100개 이상","spec":"문구·사진 구성에 따라 맞춤 제작 가능합니다."},{"id":"picket","cat":"print","name":"피켓 / 어깨띠","price":"25,000원 / 10,000원","minq":"1개 이상","spec":"기업·기관 행사 현장에서 활용도가 높으며, 문구와 색상 적용을 통해 맞춤 제작 가능합니다."},{"id":"smallbag","cat":"print","name":"소형백","price":"3,500원","minq":"200개 이상","spec":"체험 교구의 자료를 담아 전달할 수 있는 소형 가방으로, 맞춤 디자인이 가능합니다."},{"id":"lholder","cat":"print","name":"L홀더","price":"800원","minq":"500개 이상","spec":"기업·기관 교육 및 행사에 맞춰 디자인을 적용해 맞춤 제작 가능합니다."},{"id":"package","cat":"print","name":"패키지","price":"금액문의","minq":"100개 이상","spec":"교육 목적 또는 단순 홍보 등 맞춤 내용으로 제작 가능합니다."},{"id":"leaflet","cat":"print","name":"리플렛","price":"금액문의","minq":"1,000개 이상","spec":"원하는 내용과 디자인으로 맞춤 제작이 가능한 리플렛입니다."},{"id":"brochure","cat":"print","name":"브로슈어","price":"금액문의","minq":"100개 이상","spec":"다양한 곳에 사용되는 브로슈어로, 맞춤 디자인이 가능합니다."},{"id":"msgcard","cat":"print","name":"메시지 카드","price":"150원","minq":"100개 이상","spec":"짧은 문장으로 마음이나 의미를 되새길 때 효과적인 메시지 카드입니다."},{"id":"letter","cat":"print","name":"편지지","price":"200원","minq":"100개 이상","spec":"브랜딩 아이덴티티 전달에 적합하며 표준 양식과 디자인을 적용할 수 있습니다."},{"id":"wristband","cat":"print","name":"손목띠","price":"400원","minq":"100개 이상","spec":"행사·운영 전용으로 활용되며 행사 홍보 완성도를 높일 수 있습니다."},{"id":"poster","cat":"print","name":"포스터","price":"금액문의","minq":"10개 이상","spec":"기업 행사 홍보물로 활용 가능하며 사이즈·용지·디자인 맞춤 제작이 가능합니다."},{"id":"flyer","cat":"print","name":"전단지","price":"금액문의","minq":"200개 이상","spec":"홍보·안내용으로 배포하기 좋으며 내용 구성과 디자인을 맞춤 제작 가능합니다."},{"id":"marsname","cat":"print","name":"마스네임","price":"10,000원","minq":"10개 이상","spec":"카운터 행사·마스터 등을 위해 맞춤 제작 가능하며 수량·사이즈 조정이 가능합니다."},{"id":"tumbler","cat":"life","name":"텀블러","price":"16,000원","minq":"30개 이상","spec":"일상·캠페인용으로 활용하기 좋으며 로고·디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"mug","cat":"life","name":"머그컵","price":"5,500원","minq":"50개 이상","spec":"사무실·행사 등 다양한 공간에서 사용되며 디자인 인쇄를 통해 맞춤 제작이 가능합니다.","img":"gift-05.jpg","featured":true},{"id":"towel","cat":"life","name":"손수건","price":"5,000원","minq":"300개 이상","spec":"기념·행사·판촉 등으로 활용하기 좋으며 문구·삽입을 통해 맞춤 제작이 가능합니다.","img":"gift-06.jpg","featured":true},{"id":"canvasbag","cat":"life","name":"캔버스백","price":"5,000원","minq":"100개 이상","spec":"교육·지원·체험 행사 등에서 전달하는 홍보용 패키지로 활용되며 맞춤 디자인 제작이 가능합니다."},{"id":"pouch","cat":"life","name":"파우치","price":"금액문의","minq":"100개 이상","spec":"소형 물품 포장에 적합한 아이템으로, 인쇄 디자인을 적용해 맞춤 제작이 가능합니다."},{"id":"cleaner","cat":"life","name":"양대클리너","price":"1,100원","minq":"500개 이상","spec":"전자기기, 생활용품 등 다양한 표면의 먼지와 오염을 세정할 수 있어 맞춤 디자인이 가능합니다."},{"id":"fan","cat":"life","name":"부채","price":"600원","minq":"250개 이상","spec":"안내 문구와 캐릭터를 적용해 맞춤 디자인 제작이 가능합니다."},{"id":"acrylic-stand","cat":"life","name":"아크릴 스탠드","price":"8,800원","minq":"100개 이상","spec":"전시·굿즈·홍보용 등으로 활용 가능하며 디자인 맞춤 제작이 가능합니다.","note":"소량 제작 문의"},{"id":"acrylic-keyring","cat":"life","name":"아크릴 키링","price":"11,000원","minq":"30개 이상","spec":"브랜드·굿즈·행사 기념품으로 활용 가능하며 모양·디자인 맞춤 제작이 가능합니다."},{"id":"minigun","cat":"life","name":"미니건","price":"5,000원","minq":"30개 이상","spec":"기념품·홍보용으로 활용 가능하며 디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"bell-keyring","cat":"life","name":"알랑키링","price":"9,700원","minq":"100개 이상","spec":"행사·판촉·굿즈용으로 적합하며 디자인 맞춤 제작이 가능합니다."},{"id":"smarttok","cat":"life","name":"스마트톡","price":"9,000원","minq":"30개 이상","spec":"휴대폰 사용 편의성과 홍보를 동시에 챙길 수 있어 디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"pinbutton","cat":"life","name":"콘비드 (핀버튼)","price":"7,000원","minq":"30개 이상","spec":"행사·판촉용으로 활용 가능하며 이미지·문구 맞춤 제작이 가능합니다."},{"id":"coaster","cat":"life","name":"코스터","price":"3,300원","minq":"100개 이상","spec":"카페·행사·사무 공간에서 활용 가능하며 재질·디자인 인쇄 맞춤 제작이 가능합니다."},{"id":"tattoo","cat":"life","name":"타투 스티커","price":"금액문의","minq":"100개 이상","spec":"행사·캠페인용으로 활용하기 좋으며 디자인 맞춤 제작이 가능합니다."},{"id":"phonecase","cat":"life","name":"힙대폰 케이스","price":"20,000원","minq":"30개 이상","spec":"기업·브랜드·굿즈로 활용 가능하며 기기에 맞춤 디자인 제작이 가능합니다."},{"id":"uniform","cat":"life","name":"단체복","price":"금액문의","minq":"10개 이상","spec":"기업·기관 행사용 단체복으로 로고·디자인을 맞춤 제작할 수 있습니다."},{"id":"sketchbook","cat":"office","name":"스케치북","price":"5,000원","minq":"500개 이상","spec":"색칠하며 OX 퀴즈로 안전 상식을 확인하고, 원하는 주제의 그림을 그릴 수 있도록 구성했습니다.","img":"gift-01.jpg","featured":true},{"id":"note","cat":"office","name":"노트","price":"2,000원","minq":"500개 이상","spec":"표지 디자인을 적용해 맞춤 제작 가능하며, 스티커 등 추가 인쇄가 가능합니다."},{"id":"pen","cat":"office","name":"볼펜","price":"금액문의","minq":"50개 이상","spec":"로고·문구 각인을 통해 맞춤 제작이 가능합니다."},{"id":"thanks-envelope","cat":"office","name":"감사봉투","price":"7,000원","minq":"500개 이상","spec":"행사·기관 상품에 활용될 수 있도록 디자인 요소를 반영해 맞춤 제작 가능합니다."},{"id":"bookmark","cat":"office","name":"책갈피","price":"금액문의","minq":"100개 이상","spec":"판촉·기념품으로 활용하기 좋으며 디자인·문구 맞춤 제작이 가능합니다."},{"id":"sticker","cat":"office","name":"스티커","price":"50원","minq":"500개 이상","spec":"기업·기관 행사 현장에서 제작·활용하기 용이하며 문구·디자인 맞춤 제작이 가능합니다."},{"id":"mousepad","cat":"office","name":"마우스패드","price":"1,500원","minq":"500개 이상","spec":"사무·급식 공간 등에 활용되며 이미지·로고·문구 인쇄 맞춤 제작이 가능합니다."},{"id":"acrylic-nameplate","cat":"office","name":"아크릴 명찰","price":"5,000원","minq":"50개 이상","spec":"행사·기관·사무실 등에서 활용되며 이름·소속 표기 맞춤 제작이 가능합니다."},{"id":"cardwallet","cat":"office","name":"소방차 카드지갑","price":"6,600원","minq":"500개 이상","spec":"소방차가 인쇄된 카드지갑입니다."},{"id":"firetruck-usb","cat":"office","name":"소방차 USB","price":"금액문의","minq":"50개 이상","spec":"소방차 디자인의 USB로 행사 홍보 등에 사용 가능합니다.","note":"로고 스티커 제작 시 최소수량 100개"},{"id":"usb","cat":"office","name":"USB","price":"7,700원","minq":"30개 이상","spec":"사용 목적·기업용으로 활용 가능하며 용량·디자인 맞춤 제작이 가능합니다."},{"id":"metalsticker","cat":"office","name":"메탈풀 스티커","price":"5,000원","minq":"50개 이상","spec":"재질의 완성도가 높아 홍보용 제작 및 맞춤 제작이 가능합니다."},{"id":"ruler","cat":"office","name":"자","price":"5,500원","minq":"50개 이상","spec":"사무·학습용으로 활용 가능하며 눈금 디자인·로고 인쇄 맞춤 제작이 가능합니다."},{"id":"postit","cat":"office","name":"포스트잇","price":"1,500원","minq":"25개 이상","spec":"사무·홍보용으로 활용 가능하며 로고·문구 인쇄 맞춤 제작이 가능합니다."},{"id":"diary","cat":"office","name":"다이어리","price":"17,000원","minq":"10개 이상","spec":"기업·기관 굿즈로 활용 가능하며 표지·내지 구성 맞춤 제작이 가능합니다."},{"id":"highlighter","cat":"office","name":"형광펜","price":"금액문의","minq":"500개 이상","spec":"사무·학습용으로 활용 가능하며 로고 인쇄·맞춤 제작이 가능합니다."},{"id":"stamp","cat":"office","name":"도장","price":"4,500원","minq":"100개 이상","spec":"사무·기념용으로 활용 가능하며 문구·디자인 맞춤 제작이 가능합니다."},{"id":"fire-towel","cat":"safety","name":"화재대피 손수건","price":"금액문의","minq":"100개 이상","spec":"화재 발생 시 연기로부터 호흡을 보호하는 용도로 활용됩니다.","note":"로고 스티커 최소수량 500개 · 추가금액 별도","img":"gift-07.jpg","featured":true},{"id":"firstaid","cat":"safety","name":"구급함","price":"금액문의","minq":"50개 이상","spec":"맞춤 디자인으로 비치할 수 있는 재질 및 종류별 맞춤 제작이 가능합니다."},{"id":"extinguisher","cat":"safety","name":"가정용(차량) 소화기","price":"금액문의","minq":"100개 이상","spec":"가정 및 차량에 비치하여 화재 발생 시 대응하는 용도로 활용되며, 맞춤 디자인 적용이 가능합니다."},{"id":"firepatch","cat":"safety","name":"콘센트 화재진압 소화패치","price":"금액문의","minq":"500개 이상","spec":"문어발 콘센트에 쉽게 부착할 수 있도록 공간마다 부착이 가능한 소화 패치입니다.","note":"로고 스티커 최소수량 500개 · 추가금액 별도","img":"gift-08.jpg","featured":true},{"id":"silver-spoon","cat":"premium","name":"은수저세트","price":"11,000원","minq":"30개 이상","spec":"행사 답례품으로 활용 가능한 구성품으로, 구성 및 포장 디자인을 반영해 맞춤 제작 가능합니다.","img":"gift-09.jpg","featured":true},{"id":"diffuser","cat":"premium","name":"디퓨저","price":"금액문의","minq":"30개 이상","spec":"행사 답례품으로 활용 가능하며 패키지 디자인과 향 적용을 통해 맞춤 제작이 가능합니다.","note":"로고 스티커 최소수량 50개 · 금액 별도"},{"id":"plaque","cat":"premium","name":"감사패","price":"금액문의","minq":"1개 이상","spec":"기관 표창 및 기념 행사에 활용되는 품목으로, 문구와 디자인 요소를 반영해 맞춤 제작 가능합니다.","img":"gift-10.jpg","featured":true},{"id":"retiree-plaque","cat":"premium","name":"퇴직자 명패","price":"21,000원","minq":"1개 이상","spec":"기관 내 퇴직·공로 기념 등으로 활용되는 제품으로, 디자인 적용을 통해 맞춤 제작이 가능합니다."},{"id":"heatwave-kit","cat":"set","name":"폭염안전키트","price":"금액문의","minq":"300개 이상","spec":"여름철 폭염 대비를 위해 구성된 안전 키트로, 현장 상황에 맞게 구성할 수 있는 모듈형 패키지입니다.","opts":"폭염포 · 우양산 · 휴대용 선풍기 · 텀블러 · 쿨스카프 · 쿨토시 · 부채 · 모기기피제 · 모자 등 (구성 선택 가능)","img":"gift-11.jpg","featured":true},{"id":"coldwave-kit","cat":"set","name":"한파안전키트","price":"금액문의","minq":"300개 이상","spec":"겨울철 한파 대비를 위해 구성된 안전 키트로, 보온용품 등 일상 아이템으로 구성됩니다.","opts":"보온 물주머니 · 귀마개 · 넥워머 · 핸드크림 · 핫팩 · 담요 · 내의무 · 텀블러 · 수면양말 등 (구성 선택 가능)","img":"gift-12.jpg","featured":true},{"id":"women-kit","cat":"set","name":"여성안심키트","price":"금액문의","minq":"300개 이상","spec":"일상과 이동 중 발생할 수 있는 위험 상황에 대비하도록 구성된 안전 키트입니다.","opts":"LED 경보기 · 호신용 스프레이 · 핸드폰 집게 · 휴대용 호신용 알람 · 손소독제 · 카드형 톰퍼 · 호루라기 · 손전등 키링 · 구급용품 파우치"},{"id":"disaster-kit","cat":"set","name":"재난안전키트","price":"금액문의","minq":"300개 이상","spec":"재난 발생 시 초기 대응과 안전한 대비를 돕기 위해 필수 안전 용품으로 구성된 키트입니다.","opts":"알미통 · 손선풍 · 일회용 응급세트 · 손세정제 · 호루라기 · 보조배터리 · 손소독제 · 면장갑 · 일회용 마스크 · 화재대피 손수건"},{"id":"fire-kit2","cat":"set","name":"화재안전키트","price":"금액문의","minq":"300개 이상","spec":"화재를 예방하고 초기 상황에서 안전한 대피와 대응을 돕기 위한 안전 용품 구성 키트입니다.","opts":"화재대피 손수건 · 문어발 콘센트 · 화재패치 · 작업용 장갑 · 미니 소화기 · 일회용 마스크 등"}]};
+let giftCat = 'pick';
+function giftCatLabel(k){
+  if (k === 'pick') return '추천';
+  if (k === 'all') return '전체';
+  for (var i = 0; i < GIFT.categories.length; i++) if (GIFT.categories[i].key === k) return GIFT.categories[i].label;
+  return k;
+}
+function giftItem(id){ for (var i = 0; i < GIFT.items.length; i++) if (GIFT.items[i].id === id) return GIFT.items[i]; return null; }
+function giftCard(it){
+  var img = it.img ? '<figure><img src="assets/' + esc(it.img) + '" alt="' + esc(it.name) + '" loading="lazy"></figure>' : '';
+  return '<button type="button" class="g-card' + (it.img ? '' : ' textonly') + '" data-gift="' + esc(it.id) + '">' + img +
+    '<span class="g-body"><span class="g-cat">' + esc(giftCatLabel(it.cat)) + '</span>' +
+    '<span class="g-name">' + esc(it.name) + '</span>' +
+    '<span class="g-price">' + esc(it.price) + '</span>' +
+    '<span class="g-min">최소수량 ' + esc(it.minq) + '</span>' +
+    '<span class="g-spec">' + esc(it.spec) + '</span>' +
+    '<span class="g-more">자세히 보기 →</span></span></button>';
+}
+function renderGift(){
+  var box = $('#giftFilters'), grid = $('#giftGrid'), cnt = $('#giftCount');
+  if (!box || !grid) return;
+  if (box.dataset.ready !== '1') {
+    var tabs = [['pick', '추천'], ['all', '전체']];
+    GIFT.categories.forEach(function(c){ tabs.push([c.key, c.label]); });
+    box.innerHTML = tabs.map(function(t){ return '<button type="button" class="gift-filter" role="tab" data-gcat="' + esc(t[0]) + '">' + esc(t[1]) + '</button>'; }).join('');
+    box.dataset.ready = '1';
+  }
+  Array.prototype.forEach.call(box.querySelectorAll('.gift-filter'), function(b){
+    var on = b.getAttribute('data-gcat') === giftCat;
+    b.classList.toggle('active', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  var list = GIFT.items.filter(function(it){ return giftCat === 'pick' ? !!it.featured : (giftCat === 'all' ? true : it.cat === giftCat); });
+  grid.innerHTML = list.map(giftCard).join('');
+  if (cnt) cnt.textContent = list.length + '개 제품';
+  observeReveal($('#view-gift'));
+}
+function openGift(id){
+  var it = giftItem(id); if (!it) return;
+  var html = '<div class="g-detail">' + (it.img ? '<figure class="g-detail-fig"><img src="assets/' + esc(it.img) + '" alt="' + esc(it.name) + '"></figure>' : '') +
+    '<div class="g-detail-body"><p class="g-cat">' + esc(giftCatLabel(it.cat)) + '</p>' +
+    '<h2 class="g-detail-h">' + esc(it.name) + '</h2>' +
+    '<p class="g-detail-price">' + esc(it.price) + '</p>' +
+    '<dl class="g-detail-dl"><div><dt>최소수량</dt><dd>' + esc(it.minq) + '</dd></div>' +
+    (it.note ? '<div><dt>특이사항</dt><dd>' + esc(it.note) + '</dd></div>' : '') +
+    (it.opts ? '<div><dt>구성</dt><dd>' + esc(it.opts) + '</dd></div>' : '') + '</dl>' +
+    '<p class="g-detail-spec">' + esc(it.spec) + '</p>' +
+    '<p class="g-detail-cta"><a href="#/contact" data-gift-close>기프트 문의하기 →</a></p></div></div>';
+  openModal(html);
+}
+document.addEventListener('click', function(e){
+  var t = e.target;
+  if (t.closest && t.closest('[data-gift-close]')) { closeModal(); return; }
+  var f = t.closest ? t.closest('.gift-filter') : null;
+  if (f) { giftCat = f.getAttribute('data-gcat'); renderGift(); return; }
+  var c = t.closest ? t.closest('[data-gift]') : null;
+  if (c) { openGift(c.getAttribute('data-gift')); return; }
+});
+
 
 /* ───────────────────────────── reveal ───────────────────────────── */
 let revObserver = null;
@@ -1352,17 +1456,13 @@ function renderCase(id) {
 
   // v11.1(대표님 지시): 상세 상단에 홈과 동일한 보정 컬러 썸네일(w.image)을 메인 화보로 크게 배치하고, 전용 상세컷이 이어진다.
   const cuts = (w.gallery || []).filter((src) => src && src !== w.image);
-  // 상세컷 종류 라벨 — 3D 렌더·시안은 사진과 구별해 표기한다(정직성).
-  const CUT_KIND = {"work-342-7.jpg":"3D 설계 투시도","work-373-3.jpg":"3D 디자인 시안","work-298-2.jpg":"제작 과정"};
-  const CUT_ALT = {"work-342-2.jpg":"엘리베이터 안전체험 코너 현장 사진","work-342-7.jpg":"전시체험물 전체 배치 3D 설계 투시도","work-358-2.jpg":"화재진압체험 코너 현장 사진","work-358-3.jpg":"소방안전·CPR 체험 코너 현장 사진","work-358-4.jpg":"다중운집인파체험 코너 현장 사진","work-375-2.jpg":"구급키트 패키지 상자와 내용물","work-375-3.jpg":"구급키트 사용법 라벨 인쇄면","work-373-2.jpg":"VR 재난 현장 체험 벽면 그래픽과 모니터","work-373-3.jpg":"VR 안전체험존 배치 3D 디자인 시안","work-402-2.jpg":"버스 시뮬레이션 프로그램 화면(횡단보도 도로 장면)","work-402-3.jpg":"안전벨트 착용 안내 시뮬레이션 화면","work-374-2.jpg":"3층 소방안전체험관 안내 입간판","work-374-3.jpg":"수원소방서 이의119안전센터 안내데스크 환경개선 현장","work-376-2.jpg":"안전 수호대 신발 주머니 굿즈 2종","work-376-3.jpg":"안전 수호대 가방·스케치북 굿즈 세트","work-395-2.jpg":"화재 안전 리플렛 펼침면(비상시 행동 요령)","work-395-3.jpg":"화재 안전 리플렛 접지 구성","work-401-2.jpg":"서해안안전체험관 키오스크 종합신고요령 프로그램 화면","work-401-3.jpg":"자전거 체험존 벽면 일러스트와 자전거","work-397-2.jpg":"전통시장 소방차 길 터주기 리플렛 펼침면","work-397-3.jpg":"산불 예방 편 리플렛 펼침면","work-397-4.jpg":"산불 예방 및 행동요령 리플렛","work-299-2.jpg":"체험장비 키오스크 생활안전 OX 퀴즈 운영 현장","work-298-2.jpg":"계단 포맥스 출력물 설치 전 제작 과정(겹쳐 놓은 출력물)","work-298-3.jpg":"계단 소화기 사용법 포맥스 설치 완료 현장","work-393-2.jpg":"한화 SAFE TOGETHER 화재 안전 손수건과 포장","work-379-2.jpg":"안실련 승강기 안전수칙 손수건","work-399-2.jpg":"대구서구청 안전체험관 안내 리플렛 4종","work-403-2.jpg":"국민건강보험공단 안전체험캠프 세잎클로버 포스터","work-232-2.jpg":"재난행동요령 안내 책자 표지와 응급처치 페이지","work-235-2.jpg":"2023년 2월 달력면(생활안전 안내 포함)","work-400-2.jpg":"안전동행 TOGETHER 티셔츠","work-400-3.jpg":"웰컴키트 구성품(명찰·목걸이·기념품·리플렛)","work-234-2.jpg":"하남 안전 종합 스케치북 펼침면","work-234-3.jpg":"하남안전체험관 캐릭터 안내 표지","work-231-2.jpg":"1인가구 어르신 안전 리플렛(전자통신 금융사기 예방)","work-332-2.jpg":"전기화재예방키트 포장 상자와 내용물","work-240-2.jpg":"성동구청 우리동네 주무관 명함 엽서","work-377-2.jpg":"안전체험관 안내 영상 화면(풍수해 행동요령 5가지)","work-223-2.jpg":"지역축제장 안전관리요원 교육 영상 타이틀","work-223-3.jpg":"축제장 안전 영상 장면(안전사고 예방부터 응급조치까지)","work-224-2.jpg":"한파안전 영상 화면(건강한 겨울나기 조치 요령)","work-224-3.jpg":"한파 안전 일러스트 장면(겨울 야외 활동)","work-222-2.jpg":"112 신고요령 안내 영상 화면","work-222-3.jpg":"보이스피싱 피해자 수·피해액 추이 통계 화면(2019~2023년)","work-222-4.jpg":"보이스피싱·스미싱 정의 안내 영상 화면"};
+  const CUT_ALT = {"work-342-2.jpg":"엘리베이터 안전체험 코너 현장 사진","work-342-7.jpg":"전시체험물 전체 배치 투시도","work-358-2.jpg":"화재진압체험 코너 현장 사진","work-358-3.jpg":"소방안전·CPR 체험 코너 현장 사진","work-358-4.jpg":"다중운집인파체험 코너 현장 사진","work-373-2.jpg":"VR 재난 현장 체험 벽면 그래픽과 모니터","work-373-3.jpg":"VR 안전체험존 배치 시안","work-402-2.jpg":"버스 시뮬레이션 프로그램 화면(횡단보도 도로 장면)","work-402-3.jpg":"안전벨트 착용 안내 시뮬레이션 화면","work-374-2.jpg":"3층 소방안전체험관 안내 입간판","work-374-3.jpg":"수원소방서 이의119안전센터 안내데스크","work-374-4.jpg":"수원소방서 안전체험관 벽면 그래픽","work-401-2.jpg":"종합신고요령 키오스크 프로그램 화면","work-401-3.jpg":"서해안안전체험관 종합신고요령 키오스크 설치 현장","work-401-4.jpg":"자전거 안전 퀴즈 화면과 보호장비 안내 화면","work-401-5.jpg":"어린이 교통안전체험 버스 체험존","work-401-6.jpg":"자전거 보호장비 착용 안내 화면","work-299-2.jpg":"체험장비 키오스크 생활안전 OX 퀴즈 운영 현장","work-298-2.jpg":"계단 화재 대피 요령 포맥스 설치 현장","work-298-3.jpg":"계단 소화기 사용법 포맥스 설치 완료 현장","work-377-2.jpg":"풍수해 행동요령 5가지 안내 화면","work-223-2.jpg":"서울시청 지역축제 안전관리요원 교육 영상 스틸컷","work-223-3.jpg":"축제 현장 안전관리 영상 스틸컷","work-224-2.jpg":"은평구청 한파 안전교육 영상 스틸컷","work-224-3.jpg":"한파 대비 행동요령 영상 스틸컷","work-222-2.jpg":"독거노인 1인가구 어르신 안전교육 영상 스틸컷","work-222-3.jpg":"안전교육 영상 통계 화면","work-222-4.jpg":"보이스피싱·스미싱 정의 화면"};
   const plates = [w.image].concat(cuts);
   let g = plates.map((src, k) => {
     const cfn = String(src).split('/').pop();
-    const kind = CUT_KIND[cfn] || '';
     const desc = k === 0 ? '대표 이미지' : (CUT_ALT[cfn] || ('상세 이미지 ' + k));
-    const cAlt = String(w.title || '').trim() + ' — ' + desc + (kind && desc.indexOf(kind) < 0 ? ' (' + kind + ')' : '');
-    return '<figure class="plate cut"><img src="' + esc(src) + '" alt="' + esc(cAlt) + '"' + (k > 0 ? ' loading="lazy"' : '') + '>' +
-      (kind ? '<figcaption class="plate-kind">' + esc(kind) + '</figcaption>' : '') + '</figure>';
+    const cAlt = String(w.title || '').trim() + ' — ' + desc;
+    return '<figure class="plate cut"><img src="' + esc(src) + '" alt="' + esc(cAlt) + '"' + (k > 0 ? ' loading="lazy"' : '') + '></figure>';
   }).join('');
   galleryBox.innerHTML = g;
 
@@ -1417,11 +1517,11 @@ function parseHash() {
     if (seg[1]) return { name: 'case', id: decodeURIComponent(seg[1]) };
     return { name: 'home', cat: params.get('cat') || 'all' };
   }
-  if (['about', 'contact', 'admin'].includes(seg[0])) return { name: seg[0] };
+  if (['about', 'contact', 'admin', 'gift'].includes(seg[0])) return { name: seg[0] };
   return { name: 'home', cat: 'all' };
 }
 
-const VIEW_IDS = { home:'view-home', case:'view-case', about:'view-about', contact:'view-contact', admin:'view-admin' };
+const VIEW_IDS = { home:'view-home', case:'view-case', gift:'view-gift', about:'view-about', contact:'view-contact', admin:'view-admin' };
 const IS_STATIC_WEB = /\.github\.io$/i.test(location.hostname);
 
 function route() {
@@ -1436,6 +1536,7 @@ function route() {
   $$('#hd .nav a[data-nav]').forEach((a) => a.classList.toggle('active', a.getAttribute('data-nav') === r.name || (r.name === 'case' && a.getAttribute('data-nav') === 'home')));
 
   if (r.name === 'home') { renderFilters(); renderArchive(); }
+  if (r.name === 'gift') renderGift();
   if (r.name === 'case') renderCase(r.id);
   if (r.name === 'contact') { buildBudgetOptions(); resetInquiryFormIfNeeded(); }
   if (r.name === 'admin') enterAdmin();
