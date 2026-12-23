@@ -374,7 +374,7 @@ body.drawer-open{overflow:hidden}
 @media (max-width:720px){ .gift-grid{grid-template-columns:repeat(2,minmax(0,1fr));} .g-detail{grid-template-columns:1fr;} }
 
 /* R3: category bar Gift box */
-.cat-gift{display:inline-flex; align-items:center; gap:4px; padding:0 11px; min-height:32px; margin-left:4px; border:1px solid var(--ink); border-radius:2px; text-decoration:none; color:var(--ink); font-weight:600;}
+.cat-gift{display:inline-flex; align-items:center; gap:4px; padding:0 11px; min-height:32px; border:1px solid var(--ink); border-radius:2px; text-decoration:none; color:var(--ink); font-weight:600;}.cat-gift .cat-arrow{font-style:normal; color:var(--mint); font-size:12px; font-weight:700; margin-left:2px;}
 .cat-gift:hover{background:var(--ink); color:var(--paper);}
 .cat-gift .cat-en{color:inherit;}
 </style>
@@ -485,7 +485,7 @@ body.drawer-open{overflow:hidden}
       return '<button type="button" class="cat" role="tab" data-cat="' + esc(c.key) + '" aria-selected="' + on + '" aria-current="' + on + '" aria-label="' + esc(labelEn + (ko ? ' — ' + ko : '')) + '">' +
         '<span class="cat-l"><span class="cat-dot" aria-hidden="true"></span><span class="cat-en">' + esc(labelEn) + '</span></span>' +
         '</button>';
-    }).join('') + '<a class="cat cat-gift" href="#/gift" aria-label="창조인 기프트 카탈로그 보기"><span class="cat-l"><span class="cat-en">Gift</span></span></a>';
+    }).join('') + '<a class="cat cat-gift" href="#/gift" aria-label="창조인 기프트 카탈로그 보기"><span class="cat-l"><span class="cat-en">Gift</span><span class="cat-arrow" aria-hidden="true">↗</span></span></a>';
   }
 
   function renderRailList(){
@@ -636,7 +636,7 @@ body.drawer-open{overflow:hidden}
 
   function footNote(){
     return '<p class="note-foot">' +
-      '<span class="links"><a href="mailto:art@changjoinkorea.kr">art@changjoinkorea.kr</a><a href="tel:0269338119">02-6933-8119</a><a href="https://www.instagram.com/changjoin119" target="_blank" rel="noopener">Instagram ↗</a><a href="https://blog.naver.com/changjoinkorea" target="_blank" rel="noopener">Naver Blog ↗</a></span></p>';
+      '<span>© 2026 CHANGJOIN ART · 창조인 브랜드마케팅팀 · 서울 금천구 범안로 1126 대륭테크노타운21차 911·912호</span><span class="links"><a href="mailto:art@changjoinkorea.kr">art@changjoinkorea.kr</a><a href="tel:0269338119">02-6933-8119</a><a href="https://www.instagram.com/changjoin119" target="_blank" rel="noopener">Instagram ↗</a><a href="https://blog.naver.com/changjoinkorea" target="_blank" rel="noopener">Naver Blog ↗</a></span></p>';
   }
 
   function render(focusCanvas){
