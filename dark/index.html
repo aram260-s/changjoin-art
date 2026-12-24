@@ -582,6 +582,10 @@ body.admin-mode{padding-top:0; background:#000;}
 .work:hover .cap{ color:#fff; }
 .work:hover .cap .t{ text-decoration:underline; text-underline-offset:4px; text-decoration-thickness:1px; }
 .work:focus-visible{ outline:2px solid #fff; outline-offset:4px; }
+/* R21: 768~1099px(태블릿·좁은 웹)에서는 작품명 2줄 허용 — 거터 적용 후 카드 폭에서도 제목이 잘리지 않게 */
+@media (max-width: 1099px){
+  .cap .t{ white-space:normal; word-break:keep-all; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+}
 
 /* Case: 12열 제목/메타 구조 */
 .case-top{ display:none; }
