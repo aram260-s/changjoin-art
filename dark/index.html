@@ -838,19 +838,21 @@ body.cd-scrim .cdock-scrim{opacity:1; visibility:visible; pointer-events:auto;}
    muted #5F584D · muted-2 #756F63 · hair rgba(23,22,20,.16/.085) · accent #09CE91 · accent-deep #067350
    ═══════════════════════════════════════════════════════════════ */
 html.theme-light, body.theme-light{
-  --bg:#F2EFE7; --bg-2:#E9E4D9; --ink:#171614; --ink-2:#35322C; --muted:#5F584D; --muted-2:#756F63;
+  --bg:#F2EFE7; --bg-2:#E9E4D9; --ink:#171614; --ink-2:#35322C; --muted:#5F584D; --muted-2:#6B655A;
   --line:rgba(23,22,20,.22); --line-2:rgba(23,22,20,.10); --card:#F7F4EE; --paper:#F2EFE7;
   --accent:#09CE91; --accent-deep:#067350; --green:#09CE91;
   color-scheme:light;
 }
 html.theme-light{ background:#F2EFE7; }
-body.theme-light{ background:var(--bg); color:var(--ink); }
-body.theme-light ::selection{ background:#171614; color:#F2EFE7; }
-body.theme-light :focus-visible{ outline-color:#171614; }
-
+html.theme-light body{ background:var(--bg); color:var(--ink); }
+html.theme-light ::selection{ background:#171614; color:#F2EFE7; }
+html.theme-light :focus-visible{ outline-color:#171614; }
+html.theme-light body.admin-mode{ background:#000; color:#fff; color-scheme:dark; --bg:#000; --ink:#fff; --muted:#9a9a9a; --line:rgba(255,255,255,.22); --line-2:rgba(255,255,255,.12); --accent-deep:#5CE6C0; }
 /* ── R30 토글 (KR/EN · 라이트 반전) ───────────────────────────── */
-.tools{ display:flex; align-items:center; flex:0 0 auto; }
+#hd{ gap:0; }
+.tools{ display:flex; align-items:center; flex:0 0 auto; margin:0 18px 0 10px; }
 .tools > * + *{ margin-left:8px; }
+#menuBtn{ flex:0 0 46px; }
 .tool-btn{
   display:inline-flex; align-items:center; justify-content:center; height:44px; min-height:44px; padding:0 11px;
   border:1px solid rgba(255,255,255,.22); border-radius:2px; background:transparent; color:#a3a3a3;
@@ -859,177 +861,182 @@ body.theme-light :focus-visible{ outline-color:#171614; }
 }
 .tool-btn:hover{ color:#fff; border-color:rgba(255,255,255,.6); }
 .tool-btn:focus-visible{ outline:2px solid #fff; outline-offset:2px; }
-.lang-toggle .lg-ko{ color:#fff; }
+.lang-toggle .lg-ko{ color:#fff; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1.5px; }
 .lang-toggle .lg-en{ color:#8f8f8f; }
-.lang-toggle.is-en .lg-ko{ color:#8f8f8f; }
-.lang-toggle.is-en .lg-en{ color:#fff; }
+.lang-toggle.is-en .lg-ko{ color:#8f8f8f; text-decoration:none; }
+.lang-toggle.is-en .lg-en{ color:#fff; text-decoration:underline; text-underline-offset:3px; text-decoration-thickness:1.5px; }
 .lang-toggle .lg-sep{ color:#808080; margin:0 4px; }
 .theme-toggle{ width:44px; padding:0; }
 .theme-toggle svg{ display:block; width:18px; height:18px; }
 .theme-toggle .ic-moon{ display:none; }
 html.theme-light .theme-toggle .ic-sun{ display:none; }
 html.theme-light .theme-toggle .ic-moon{ display:block; }
-body.theme-light .tool-btn{ border-color:rgba(23,22,20,.22); color:#5F584D; }
-body.theme-light .tool-btn:hover{ color:#171614; border-color:rgba(23,22,20,.6); }
-body.theme-light .tool-btn:focus-visible{ outline-color:#171614; }
-body.theme-light .lang-toggle .lg-ko{ color:#171614; }
-body.theme-light .lang-toggle .lg-en{ color:#5F584D; }
-body.theme-light .lang-toggle.is-en .lg-ko{ color:#5F584D; }
-body.theme-light .lang-toggle.is-en .lg-en{ color:#171614; }
-body.theme-light .lang-toggle .lg-sep{ color:#6B655A; }
+html.theme-light .tool-btn{ border-color:rgba(23,22,20,.22); color:#5F584D; }
+html.theme-light .tool-btn:hover{ color:#171614; border-color:rgba(23,22,20,.6); }
+html.theme-light .tool-btn:focus-visible{ outline-color:#171614; }
+html.theme-light .lang-toggle .lg-ko{ color:#171614; }
+html.theme-light .lang-toggle .lg-en{ color:#5F584D; }
+html.theme-light .lang-toggle.is-en .lg-ko{ color:#5F584D; }
+html.theme-light .lang-toggle.is-en .lg-en{ color:#171614; }
+html.theme-light .lang-toggle .lg-sep{ color:#6B655A; }
 @media (max-width:860px){
-  #hd{ gap:10px; }
+  .tools{ margin:0 10px 0 6px; }
   .tools > * + *{ margin-left:6px; }
 }
 @media (max-width:480px){
+  .tools{ margin:0 8px 0 4px; }
   .tool-btn{ padding:0 8px; font-size:11px; letter-spacing:.05em; }
   .lang-toggle .lg-sep{ margin:0 3px; }
   .theme-toggle{ width:40px; }
 }
 
 /* ── 라이트: 헤더 · 모바일 메뉴 ──────────────────────────────── */
-body.theme-light #hd{ background:rgba(242,239,231,.86); }
-body.theme-light #hd.scrolled{ background:rgba(242,239,231,.96); border-bottom-color:rgba(23,22,20,.12); }
-body.theme-light .nav a{ color:#5F584D; }
-body.theme-light .nav a:hover, body.theme-light .nav a.active{ color:#171614; }
-body.theme-light .brand img, body.theme-light .ft-logo{ -webkit-filter:invert(1); filter:invert(1); opacity:.94; }
-body.theme-light #menuBtn span{ background:#171614; }
-body.theme-light #menu{ background:#F2EFE7; color:#171614; }
-body.theme-light .mm-foot{ color:#5F584D; }
-body.theme-light .mm-foot a{ color:#35322C; }
-body.theme-light .mm-foot .mm-shop{ color:#171614; }
+html.theme-light #hd{ background:rgba(242,239,231,.86); }
+html.theme-light #hd.scrolled{ background:rgba(242,239,231,.96); border-bottom-color:rgba(23,22,20,.12); }
+html.theme-light .nav a{ color:#5F584D; }
+html.theme-light .nav a:hover, html.theme-light .nav a.active{ color:#171614; }
+html.theme-light .brand img, html.theme-light .ft-logo{ -webkit-filter:invert(1); filter:invert(1); opacity:.94; }
+html.theme-light #menuBtn span{ background:#171614; }
+html.theme-light #menu{ background:#F2EFE7; color:#171614; }
+html.theme-light .mm-foot{ color:#5F584D; }
+html.theme-light .mm-foot a{ color:#35322C; }
+html.theme-light .mm-foot .mm-shop{ color:#171614; }
 
 /* ── 라이트: 필터 · 아카이브 ─────────────────────────────────── */
-body.theme-light .filter{ color:#5F584D; }
-body.theme-light .filter:hover, body.theme-light .filter.active{ color:#171614; }
-body.theme-light .filter-gift{ border-color:rgba(23,22,20,.55); color:#171614; }
-body.theme-light .filter-gift:hover{ border-color:#171614; background:rgba(23,22,20,.06); }
-body.theme-light .filter-gift span{ color:#067350; }
-body.theme-light .cap{ color:#171614; }
-body.theme-light .cap .c{ color:#5F584D; }
-body.theme-light .work:hover .cap{ color:#171614; }
-body.theme-light .work:focus-visible{ outline-color:#171614; }
-body.theme-light .grid-note{ color:#5F584D; }
+html.theme-light .filter{ color:#5F584D; }
+html.theme-light .filter:hover, html.theme-light .filter.active{ color:#171614; }
+html.theme-light .filter-gift{ border-color:rgba(23,22,20,.55); color:#171614; }
+html.theme-light .filter-gift:hover{ border-color:#171614; background:rgba(23,22,20,.06); }
+html.theme-light .filter-gift span{ color:#067350; }
+html.theme-light .cap{ color:#171614; }
+html.theme-light .cap .c{ color:#5F584D; }
+html.theme-light .work:hover .cap{ color:#171614; }
+html.theme-light .work:focus-visible{ outline-color:#171614; }
+html.theme-light .grid-note{ color:#5F584D; }
 
 /* ── 라이트: 푸터 ────────────────────────────────────────────── */
-body.theme-light #ft{ background:#E9E4D9; color:#171614; border-top-color:rgba(23,22,20,.12); }
-body.theme-light .ft-nav a{ color:#5F584D; }
-body.theme-light .ft-nav a:hover{ color:#171614; }
-body.theme-light .ft-slogan{ color:#171614; }
-body.theme-light .ft-sub{ color:#5F584D; }
-body.theme-light .ft-grid{ border-top-color:rgba(23,22,20,.12); }
-body.theme-light .ft-grid h4{ color:#5F584D; }
-body.theme-light .ft-grid > div:first-child h4{ color:#171614; }
-body.theme-light .ft-grid p, body.theme-light .ft-grid a{ color:#35322C; }
-body.theme-light .ft-grid a:hover{ color:#171614; }
-body.theme-light .ft-grid .addr{ color:#35322C; }
-body.theme-light .ft-bottom{ border-top-color:rgba(23,22,20,.12); color:#5F584D; }
-body.theme-light .ft-bottom button, body.theme-light .ft-bottom a{ color:#5F584D; }
-body.theme-light .ft-bottom button:hover, body.theme-light .ft-bottom a:hover{ color:#171614; }
-body.theme-light .ft-bottom a.foot-admin{ color:#5F584D; }
+html.theme-light #ft{ background:#E9E4D9; color:#171614; border-top-color:rgba(23,22,20,.12); }
+html.theme-light .ft-nav a{ color:#5F584D; }
+html.theme-light .ft-nav a:hover{ color:#171614; }
+html.theme-light .ft-slogan{ color:#171614; }
+html.theme-light .ft-sub{ color:#5F584D; }
+html.theme-light .ft-grid{ border-top-color:rgba(23,22,20,.12); }
+html.theme-light .ft-grid h4{ color:#5F584D; }
+html.theme-light .ft-grid > div:first-child h4{ color:#171614; }
+html.theme-light .ft-grid p, html.theme-light .ft-grid a{ color:#35322C; }
+html.theme-light .ft-grid a:hover{ color:#171614; }
+html.theme-light .ft-grid .addr{ color:#35322C; }
+html.theme-light .ft-bottom{ border-top-color:rgba(23,22,20,.12); color:#5F584D; }
+html.theme-light .ft-bottom button, html.theme-light .ft-bottom a{ color:#5F584D; }
+html.theme-light .ft-bottom button:hover, html.theme-light .ft-bottom a:hover{ color:#171614; }
+html.theme-light .ft-bottom a.foot-admin{ color:#5F584D; }
 
 /* ── 라이트: 케이스 ──────────────────────────────────────────── */
-body.theme-light .back, body.theme-light .case-head .back{ color:#5F584D; }
-body.theme-light .back:hover{ color:#171614; }
-body.theme-light .case-head h1{ color:#171614; }
-body.theme-light .case-meta dt{ color:#5F584D; }
-body.theme-light .case-meta dd{ color:#171614; }
-body.theme-light .case-lead{ color:#35322C; }
-body.theme-light .plate.cut{ box-shadow:0 0 0 1px rgba(23,22,20,.08); }
-body.theme-light .note h4, body.theme-light .credits h4{ color:#5F584D; }
-body.theme-light .note p{ color:#35322C; }
-body.theme-light .note p a{ color:#171614; text-decoration:underline; text-underline-offset:3px; }
-body.theme-light .credits dt{ color:#5F584D; }
-body.theme-light .credits dd{ color:#171614; }
+html.theme-light .back, html.theme-light .case-head .back{ color:#5F584D; }
+html.theme-light .back:hover{ color:#171614; }
+html.theme-light .case-head h1{ color:#171614; }
+html.theme-light .case-meta dt{ color:#5F584D; }
+html.theme-light .case-meta dd{ color:#171614; }
+html.theme-light .case-lead{ color:#35322C; }
+html.theme-light .plate.cut{ box-shadow:0 0 0 1px rgba(23,22,20,.08); }
+html.theme-light .note h4, html.theme-light .credits h4{ color:#5F584D; }
+html.theme-light .note p{ color:#35322C; }
+html.theme-light .note p a{ color:#171614; text-decoration:underline; text-underline-offset:3px; }
+html.theme-light .credits dt{ color:#5F584D; }
+html.theme-light .credits dd{ color:#171614; }
 
 /* ── 라이트: About ───────────────────────────────────────────── */
-body.theme-light .about-line{ color:#171614; }
-body.theme-light .about-sub{ color:#5F584D; }
-body.theme-light .about-stats{ border-top-color:rgba(23,22,20,.12); }
-body.theme-light .about-stats .stat span{ color:#5F584D; }
-body.theme-light .sec-label{ color:#5F584D; }
-body.theme-light .fit-line{ color:#171614; }
-body.theme-light .fit-body{ color:#35322C; }
-body.theme-light .fit-body.fit-2027{ color:#5F584D; }
-body.theme-light .area{ border-bottom-color:rgba(23,22,20,.12); }
-body.theme-light .area:first-child{ border-top-color:rgba(23,22,20,.12); }
-body.theme-light .area .n{ color:#5F584D; }
-body.theme-light .area .a{ color:#171614; }
-body.theme-light .area .k{ color:#5F584D; }
-body.theme-light .area .ko{ color:#5F584D; }
-body.theme-light .clients li{ color:#35322C; }
+html.theme-light .about-line{ color:#171614; }
+html.theme-light .about-sub{ color:#5F584D; }
+html.theme-light .about-stats{ border-top-color:rgba(23,22,20,.12); }
+html.theme-light .about-stats .stat span{ color:#5F584D; }
+html.theme-light .sec-label{ color:#5F584D; }
+html.theme-light .fit-line{ color:#171614; }
+html.theme-light .fit-body{ color:#35322C; }
+html.theme-light .fit-body.fit-2027{ color:#5F584D; }
+html.theme-light .area{ border-bottom-color:rgba(23,22,20,.12); }
+html.theme-light .area:first-child{ border-top-color:rgba(23,22,20,.12); }
+html.theme-light .area .n{ color:#5F584D; }
+html.theme-light .area .a{ color:#171614; }
+html.theme-light .area .k{ color:#5F584D; }
+html.theme-light .area .ko{ color:#5F584D; }
+html.theme-light .clients li{ color:#35322C; }
 
 /* ── 라이트: Contact ─────────────────────────────────────────── */
-body.theme-light .contact-head h1, body.theme-light .contact-head h1.contact-title{ color:#171614; }
-body.theme-light .mail-copy{ border-color:rgba(23,22,20,.45); color:#35322C; }
-body.theme-light .mail-copy:hover{ color:#171614; border-color:#171614; }
-body.theme-light .contact-sub{ color:#35322C; }
-body.theme-light .contact-sub a{ color:#171614; }
-body.theme-light .contact-sub .sep{ color:#6B655A; }
-body.theme-light .contact-note{ color:#5F584D; }
-body.theme-light .contact-grid{ border-top-color:rgba(23,22,20,.12); }
-body.theme-light .contact-info dl div{ border-bottom-color:rgba(23,22,20,.12); }
-body.theme-light .contact-info dt{ color:#5F584D; }
-body.theme-light .contact-info dd{ color:#171614; }
-body.theme-light .cf-field{ border-bottom-color:rgba(23,22,20,.42); }
-body.theme-light .cf-field > label{ color:#35322C; }
-body.theme-light .cf-field > label small{ color:#5F584D; }
-body.theme-light .cf-field input[type=text], body.theme-light .cf-field input[type=email], body.theme-light .cf-field input[type=tel], body.theme-light .cf-field select, body.theme-light .cf-field textarea{ color:#171614; }
-body.theme-light .cf-field select{ background-image:linear-gradient(45deg, transparent 50%, #171614 50%), linear-gradient(135deg, #171614 50%, transparent 50%); }
-body.theme-light .cf-field select option{ background:#F2EFE7; color:#171614; }
-body.theme-light .cf-field input::placeholder, body.theme-light .cf-field textarea::placeholder{ color:#6B655A; }
-body.theme-light .cf-field:focus-within{ border-bottom-color:#171614; }
-body.theme-light .cf-field.has-error{ border-bottom-color:#B8432A; }
-body.theme-light .cf-field .err, body.theme-light .cf-err-line{ color:#B8432A; }
-body.theme-light .cf-consent{ color:#5F584D; }
-body.theme-light .cf-consent input{ accent-color:#171614; }
-body.theme-light .cf-consent .lnk{ color:#171614; }
-body.theme-light .cf-consent.has-error{ color:#B8432A; }
-body.theme-light .submit{ background:#171614; color:#F2EFE7; border-color:#171614; }
-body.theme-light .submit:hover{ background:transparent; color:#171614; }
-body.theme-light .success-panel .mono{ color:#5F584D; }
-body.theme-light .success-panel h3{ color:#171614; }
-body.theme-light .success-panel .num{ color:#171614; }
-body.theme-light .success-panel p{ color:#5F584D; }
-body.theme-light .success-panel .btn-line{ border-color:#171614; color:#171614; }
-body.theme-light .success-panel .btn-line:hover{ background:#171614; color:#F2EFE7; }
+html.theme-light .contact-head h1, html.theme-light .contact-head h1.contact-title{ color:#171614; }
+html.theme-light .mail-copy{ border-color:rgba(23,22,20,.45); color:#35322C; }
+html.theme-light .mail-copy:hover{ color:#171614; border-color:#171614; }
+html.theme-light .contact-sub{ color:#35322C; }
+html.theme-light .contact-sub a{ color:#171614; }
+html.theme-light .contact-sub .sep{ color:#6B655A; }
+html.theme-light .contact-note{ color:#5F584D; }
+html.theme-light .contact-grid{ border-top-color:rgba(23,22,20,.12); }
+html.theme-light .contact-info dl div{ border-bottom-color:rgba(23,22,20,.12); }
+html.theme-light .contact-info dt{ color:#5F584D; }
+html.theme-light .contact-info dd{ color:#171614; }
+html.theme-light .cf-field{ border-bottom-color:rgba(23,22,20,.48); }
+html.theme-light .cf-field > label{ color:#35322C; }
+html.theme-light .cf-field > label small{ color:#5F584D; }
+html.theme-light .cf-field input[type=text], html.theme-light .cf-field input[type=email], html.theme-light .cf-field input[type=tel], html.theme-light .cf-field select, html.theme-light .cf-field textarea{ color:#171614; }
+html.theme-light .cf-field select{ background-image:linear-gradient(45deg, transparent 50%, #171614 50%), linear-gradient(135deg, #171614 50%, transparent 50%); }
+html.theme-light .cf-field select option{ background:#F2EFE7; color:#171614; }
+html.theme-light .cf-field input::placeholder, html.theme-light .cf-field textarea::placeholder{ color:#6B655A; }
+html.theme-light .cf-field:focus-within{ border-bottom-color:#171614; }
+html.theme-light .cf-field.has-error{ border-bottom-color:#B8432A; }
+html.theme-light .cf-field .err, html.theme-light .cf-err-line{ color:#B8432A; }
+html.theme-light .cf-consent{ color:#5F584D; }
+html.theme-light .cf-consent input{ accent-color:#171614; }
+html.theme-light .cf-consent .lnk{ color:#171614; }
+html.theme-light .cf-consent.has-error{ color:#B8432A; }
+html.theme-light .submit{ background:#171614; color:#F2EFE7; border-color:#171614; }
+html.theme-light .submit:hover{ background:transparent; color:#171614; }
+html.theme-light .success-panel .mono{ color:#5F584D; }
+html.theme-light .success-panel h3{ color:#171614; }
+html.theme-light .success-panel .num{ color:#171614; }
+html.theme-light .success-panel p{ color:#5F584D; }
+html.theme-light .success-panel .btn-line{ border-color:#171614; color:#171614; }
+html.theme-light .success-panel .btn-line:hover{ background:#171614; color:#F2EFE7; }
 
 /* ── 라이트: 토스트 · 모달 ───────────────────────────────────── */
-body.theme-light #toast{ background:#171614; color:#F2EFE7; }
-body.theme-light #modal{ background:rgba(23,22,20,.55); }
-body.theme-light .modal-panel{ background:#F7F4EE; color:#171614; border-color:rgba(23,22,20,.25); box-shadow:0 30px 90px rgba(23,22,20,.28); }
-body.theme-light .modal-close{ color:#171614; }
-body.theme-light .modal-panel h2, body.theme-light .modal-panel h3{ color:#171614; }
-body.theme-light .modal-panel p, body.theme-light .modal-panel ul{ color:#35322C; }
-body.theme-light .modal-panel .m-meta{ color:#5F584D; }
+html.theme-light #toast{ background:#171614; color:#F2EFE7; }
+html.theme-light #modal{ background:rgba(23,22,20,.55); }
+html.theme-light .modal-panel{ background:#F7F4EE; color:#171614; border-color:rgba(23,22,20,.25); box-shadow:0 30px 90px rgba(23,22,20,.28); }
+html.theme-light .modal-close{ color:#171614; }
+html.theme-light .modal-panel h2, html.theme-light .modal-panel h3{ color:#171614; }
+html.theme-light .modal-panel p, html.theme-light .modal-panel ul{ color:#35322C; }
+html.theme-light .modal-panel .m-meta{ color:#5F584D; }
 
 /* ── 라이트: Gift ────────────────────────────────────────────── */
-body.theme-light .gift-k{ color:#5F584D; }
-body.theme-light .gift-h{ color:#171614; }
-body.theme-light .gift-sub{ color:#5F584D; }
-body.theme-light .gift-bar{ border-bottom-color:rgba(23,22,20,.12); }
-body.theme-light .gift-filter{ color:#5F584D; }
-body.theme-light .gift-filter:hover, body.theme-light .gift-filter.active{ color:#171614; }
-body.theme-light .gift-filter.active{ border-bottom-color:#067350; }
-body.theme-light .gift-count{ color:#5F584D; }
-body.theme-light .g-card{ background:var(--card); border-color:rgba(23,22,20,.14); }
-body.theme-light .g-card:hover{ border-color:rgba(23,22,20,.42); }
-body.theme-light .g-card figure{ background:#DFD9CB; }
-body.theme-light .g-card.textonly{ background:transparent; }
-body.theme-light .g-cat{ color:#5F584D; }
-body.theme-light .g-name{ color:#171614; }
-body.theme-light .g-price{ color:#171614; }
-body.theme-light .g-min{ color:#5F584D; }
-body.theme-light .g-spec{ color:#35322C; }
-body.theme-light .g-more{ color:#067350; }
-body.theme-light .g-detail-fig{ background:#DFD9CB; }
-body.theme-light .g-detail-h{ color:#171614; }
-body.theme-light .g-detail-price{ color:#171614; }
-body.theme-light .g-detail-dl dt{ color:#5F584D; }
-body.theme-light .g-detail-dl dd{ color:#35322C; }
-body.theme-light .g-detail-spec{ color:#35322C; }
-body.theme-light .g-detail-cta a{ border-color:rgba(23,22,20,.35); color:#171614; }
-body.theme-light .g-detail-cta a:hover{ border-color:#067350; color:#067350; }
+html.theme-light .gift-k{ color:#5F584D; }
+html.theme-light .gift-h{ color:#171614; }
+html.theme-light .gift-sub{ color:#5F584D; }
+html.theme-light .gift-bar{ border-bottom-color:rgba(23,22,20,.12); }
+html.theme-light .gift-filter{ color:#5F584D; }
+html.theme-light .gift-filter:hover, html.theme-light .gift-filter.active{ color:#171614; }
+html.theme-light .gift-filter.active{ border-bottom-color:#067350; }
+html.theme-light .gift-count{ color:#5F584D; }
+html.theme-light .g-card{ background:var(--card); border-color:rgba(23,22,20,.14); }
+html.theme-light .g-card:hover{ border-color:rgba(23,22,20,.42); }
+html.theme-light .g-card figure{ background:#DFD9CB; }
+html.theme-light .g-card.textonly{ background:transparent; }
+html.theme-light .g-cat{ color:#5F584D; }
+html.theme-light .g-name{ color:#171614; }
+html.theme-light .g-price{ color:#171614; }
+html.theme-light .g-min{ color:#5F584D; }
+html.theme-light .g-spec{ color:#35322C; }
+html.theme-light .g-more{ color:#067350; }
+html.theme-light .g-detail-fig{ background:#DFD9CB; }
+html.theme-light .g-detail-h{ color:#171614; }
+html.theme-light .g-detail-price{ color:#171614; }
+html.theme-light .g-detail-dl dt{ color:#5F584D; }
+html.theme-light .g-detail-dl dd{ color:#35322C; }
+html.theme-light .g-detail-spec{ color:#35322C; }
+html.theme-light .g-detail-cta a{ border-color:rgba(23,22,20,.35); color:#171614; }
+html.theme-light .g-detail-cta a:hover{ border-color:#067350; color:#067350; }
+
+/* ── 라이트: 패밀리 독 그림자만 약하게 (독 자체는 다크 유지) ── */
+html.theme-light .cdock-panel{ box-shadow:-14px 22px 44px rgba(23,22,20,.22), inset 0 1px 0 rgba(255,255,255,.06); }
+html.theme-light .cdock-tab{ box-shadow:-12px 16px 34px rgba(23,22,20,.22), inset 0 1px 0 rgba(255,255,255,.06); }
 
 </style>
 </head>
@@ -1042,6 +1049,13 @@ body.theme-light .g-detail-cta a:hover{ border-color:#067350; color:#067350; }
   <a class="brand" href="#/" aria-label="창조인 아트 — 홈" data-i18n-aria="brand_home">
     <img src="assets/logo-white.png" alt="CHANGJOIN ART" width="1593" height="162">
   </a>
+  <div class="tools" role="group" aria-label="표시 설정" data-i18n-aria="display_group">
+    <button type="button" class="tool-btn lang-toggle" id="langToggle" aria-label="Language: 한국어. Switch to English" title="Switch to English"><span class="lg-ko">KR</span><span class="lg-sep" aria-hidden="true">/</span><span class="lg-en">EN</span></button>
+    <button type="button" class="tool-btn theme-toggle" id="themeToggle" aria-label="라이트 모드로 전환" title="라이트 모드로 전환" aria-pressed="false">
+      <svg class="ic-sun" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.7M12 18.9v2.7M2.4 12h2.7M18.9 12h2.7M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
+      <svg class="ic-moon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"/></svg>
+    </button>
+  </div>
   <nav class="nav" aria-label="주요 메뉴" data-i18n-aria="nav_main">
     <a href="#/" data-nav="home">Works</a>
     <a href="#/gift" data-nav="gift">Gift</a>
@@ -1049,13 +1063,6 @@ body.theme-light .g-detail-cta a:hover{ border-color:#067350; color:#067350; }
     <a href="#/contact" data-nav="contact">Contact</a>
     <a class="shop" data-shop href="https://smartstore.naver.com/changjoin_art" target="_blank" rel="noopener">Shop <span aria-hidden="true">↗</span></a>
   </nav>
-  <div class="tools" role="group" aria-label="표시 설정" data-i18n-aria="display_group">
-    <button type="button" class="tool-btn lang-toggle" id="langToggle" aria-label="Switch to English" title="Switch to English"><span class="lg-ko">KR</span><span class="lg-sep" aria-hidden="true">/</span><span class="lg-en">EN</span></button>
-    <button type="button" class="tool-btn theme-toggle" id="themeToggle" aria-label="라이트 모드로 전환" title="라이트 모드로 전환" aria-pressed="false">
-      <svg class="ic-sun" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"><circle cx="12" cy="12" r="4.1"/><path d="M12 2.4v2.7M12 18.9v2.7M2.4 12h2.7M18.9 12h2.7M5.2 5.2l1.9 1.9M16.9 16.9l1.9 1.9M18.8 5.2l-1.9 1.9M7.1 16.9l-1.9 1.9"/></svg>
-      <svg class="ic-moon" aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M20.4 14.6A8.6 8.6 0 0 1 9.4 3.6a8.6 8.6 0 1 0 11 11Z"/></svg>
-    </button>
-  </div>
   <button id="menuBtn" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu">
     <span></span><span></span><span></span>
   </button>
@@ -1585,7 +1592,7 @@ var TITLE_EN = 'CHANGJOIN ART — Made to fit you. | Space · Graphic · Digital
 /* R30 · EN translations — 데이터만. 키는 렌더러가 T()/workLoc()/giftLoc()로 읽는다. */
 var I18N_EN = { "skip": "Skip to content", "brand_home": "CHANGJOIN ART — Home", "nav_main": "Main menu", "nav_mobile": "Mobile menu", "display_group": "Display options", "filters_aria": "Project category", "filter_gift_aria": "View the CHANGJOIN GIFT catalogue", "case_back": "← All Work", "gift_h": "Teaching tools, print, and promotional goods — all in one place.", "gift_sub": "A custom gift line planned, designed, and produced in-house by the CHANGJOIN Brand Marketing Team. Every item is tailored to your specifications and quantity.", "gift_filters_aria": "Gift categories", "about_line": "Made to fit you.<br>Fitted to people, to purpose, to space —<br>complete only when put to use.", "about_sub": "Made to fit you. · CHANGJOIN ART — the safety content and design studio of CHANGJOIN Co., Ltd. Brand Marketing Team, Seoul", "stat1_b": "25 Projects", "stat1_s": "Space · Exhibition · Graphic · Digital", "stat2_b": "20 Clients", "stat2_s": "Government, public institutions, and enterprises", "stat3_b": "3 Disciplines", "stat3_s": "From planning to design, production, and installation", "about_photo_alt": "Studio workspace with print proofs and worktables", "fit_line": "Safety as the default. Design fitted to people.", "fit_body": "We hold both the client's purpose and the everyday life of the people who will use it in a single design. Fitted to people, fitted to purpose, fitted to space, fitted to eye level. For nearly ten years the CHANGJOIN Brand Marketing Team has worked in disaster sites and safety experience centers. We carry CHANGJOIN ART and CHANGJOIN GIFT from planning through design, print, production, installation, and final reporting — one team, end to end.", "area1_a": "Fitted to people", "area1_k": "Safety that reads at a glance, pitched to the viewer and the moment", "area2_a": "Fitted to purpose", "area2_k": "Prevention, evacuation, education — the right message and format for the purpose", "area3_a": "Fitted to space", "area3_k": "Environmental graphics tuned to on-site materials, circulation, and lighting", "fit_2027": "In 2027, CHANGJOIN moves forward as a client-tailored problem solver with safety as the default, spanning experience center construction, education, events, and content production. Candor without euphemism, intuition that reads at a glance, and the speed of trust — rapid execution.", "areas_label": "What We Do", "fit_label": "Made to fit you.", "area_s_a": "Space<span class=\"ko\">Space · Exhibition Design</span>", "area_g_a": "Graphic<span class=\"ko\">Brand · Graphic · Editorial · Package</span>", "area_d_a": "Digital<span class=\"ko\">Digital Content · Film · Interactive</span>", "area_s_ko": "Space · Exhibition Design", "area_g_ko": "Brand · Graphic · Editorial · Package", "area_d_ko": "Digital Content · Film · Interactive", "process_label": "Process", "p1_a": "Consulting · Proposal", "p1_k": "A plan shaped around safety issues, budget, and site conditions", "p2_a": "Planning · Research", "p2_k": "Content design with safety specialists on the team", "p3_a": "Design", "p3_k": "Graphic, editorial, spatial, and digital design", "p4_a": "Production", "p4_k": "Film, VR, print, and custom fabrication", "p5_a": "Reporting & Delivery", "p5_k": "One team handles delivery, installation, and operation to the end", "clients_label": "Clients", "c1": "Seoul Metropolitan Government", "c2": "Eunpyeong-gu Office, Seoul", "c3": "Jung-gu Office, Seoul", "c4": "Dongjak-gu Office, Seoul", "c5": "Geumcheon-gu Office, Seoul", "c6": "Seo-gu Office, Daegu", "c7": "Hanam-si, Gyeonggi-do", "c8": "Seosan-si, Chungcheongnam-do", "c9": "Gangwon State Office of Education", "c10": "National Health Insurance Service", "c11": "Support Center for Senior Citizens Living Alone", "c12": "LG Uplus", "c13": "Hanwha", "c14": "Yecheon Fire Station, Gyeongbuk", "c15": "Songtan Fire Station, Gyeonggi-do", "c16": "Jangheung Fire Station", "c17": "Bucheon Fire Station", "c18": "Pocheon Fire Station", "c19": "Suwon Fire Station", "c20": "SAFE (Citizens' Coalition for Safe Living)", "contact_copy": "Copy email address", "copied": "Copied ✓", "selected": "Address selected — press and hold to copy", "contact_shop": "Store ↗", "contact_note": "Space · Exhibition design, Brand · Graphic · Editorial · Package, Digital content · Film · Interactive — tell us about your new project by email. We reply within 1–2 business days.", "f_name": "Name", "ph_name": "Your name", "f_org": "Organization", "ph_org": "e.g. ○○ District Office, Safety Division", "f_email": "Email", "f_phone": "Phone", "optional": "Optional", "f_budget": "Budget", "budget_ph": "Select a range", "f_message": "Project details", "ph_message": "Tell us the project's purpose, audience, scale, and any references. (10 characters or more)", "consent_text": "I agree to the collection and use of personal information. (Required) — Used only to respond to your inquiry; destroyed six months after reply.", "consent_view": "View", "submit_btn": "Send Inquiry", "submit_html": "Send Inquiry <span class=\"ar\" aria-hidden=\"true\">→</span>", "success_h": "Your inquiry has been received.", "success_msg": "Our team will reply within 1–2 business days.", "new_inquiry": "Send another inquiry", "static_note_h": "Inquiry", "err_name": "Please enter your name.", "err_org": "Please enter your organization.", "err_email": "Please enter a valid email address for our reply.", "err_budget": "Please select a budget range.", "err_message": "Please describe your project in at least 10 characters.", "err_consent": "Please agree to the collection and use of personal information.", "err_form": "Please check the fields above.", "sending": "Sending…", "sent_toast": "Your inquiry has been received.", "send_fail": "Could not send your inquiry. Please try again shortly.", "budget1": "Under KRW 5M", "budget2": "KRW 5–15M", "budget3": "KRW 15–50M", "budget4": "KRW 50M and above", "budget5": "Undecided", "footer_team": "CHANGJOIN Brand Marketing Team", "footer_family": "CHANGJOIN · CHANGJOIN GIFT · Safety Department Store · CHANGJOIN Lab", "privacy": "Privacy Policy", "footer_menu_aria": "Footer menu", "footer_brand_aria": "CHANGJOIN ART — Home", "modal_aria": "Dialog", "modal_close": "Close", "menu_open": "Open menu", "menu_close": "Close menu", "theme_to_light": "Switch to light mode", "theme_to_dark": "Switch to dark mode", "dock_contact": "Quick Inquiry", "dock_contact_aria": "Quick inquiry — go to Contact", "dock_close": "Close shortcuts", "dock_store": "Store", "dock_doctor_aria": "Experience Center Doctor — coming soon", "dock_tab_open": "Open family shortcuts", "dock_tab_close": "Collapse family shortcuts", "g_pick": "Featured", "g_all": "All", "g_min": "Min. order", "g_more": "View details →", "g_detail_min": "Min. order", "g_detail_note": "Notes", "g_detail_opts": "Includes", "g_detail_cta": "Ask about this gift →", "empty_archive": "Projects in this category are on the way.", "case_cover": "Cover image", "case_missing_title": "Project not found.", "case_missing_lead": "This project has been removed or hidden.", "meta_client": "Client", "meta_cat": "Category", "meta_year": "Year", "meta_scope": "Scope", "credit_fallback": "CHANGJOIN ART Studio", "next_1": "Next project", "next_2": "Up next" };
 var BUDGETS_EN = ["Under KRW 5M", "KRW 5–15M", "KRW 15–50M", "KRW 50M and above", "Undecided"];
-var WORK_EN = {"181": {"cap": "Safety Event Welcome Kit", "client": "LG Uplus", "title": "LG Uplus Safety Event Welcome Kit", "summary": "Welcome kit design & production", "overview": "Designed, produced, and delivered a custom welcome kit for safety event participants, including packaging boxes, team name badges, roulette draw tickets, and welcome stickers.", "solution": "", "credits": "Client: LG Uplus\nScope: Custom kit production\nDate: 2026.11\nDesign & Production: CHANGJOIN Co., Ltd."}, "179": {"cap": "Disaster Response Guidebook", "client": "Geumcheon-gu Office, Seoul", "title": "Geumcheon-gu Office Disaster Response Guidebook", "summary": "Disaster response guidebook design & production", "overview": "Produced a guidebook that pairs cover design aligned with disaster response procedures with planning that builds trust, raising both clarity of information and finish.", "solution": "", "credits": "Client: Geumcheon-gu Office, Seoul\nScope: Booklet production\nDate: 2022.07\nDesign & Production: Safety Department Store Co., Ltd."}, "163": {"cap": "Safety Experience Center Exhibits", "client": "Gangwon State Office of Education", "title": "Gangwon Institute of Special Education Safety Experience Center — Exhibits", "summary": "Exhibit fabrication & installation", "overview": "Fabricated and installed the exhibits for the safety experience center on the first floor of the Gangwon Institute of Special Education (Gangneung Branch) in Gangneung.", "solution": "", "credits": "Client: Gangwon State Office of Education\nScope: Fabrication and installation of safety experience center exhibits, Gangwon Institute of Special Education (Gangneung Branch)\nContract: Korea ON-Line E-Procurement System (G2B) R26TA0149708202 · Contract date 2026.05.28\nDate: 2026.05 (contract)\nDesign & Production: CHANGJOIN Co., Ltd."}, "167": {"cap": "Simulation Programs", "client": "Seo-gu Office, Daegu", "title": "Seo-gu Safety Experience Center — Simulation Programs", "summary": "Crowd-crush & bus simulation programs", "overview": "Produced the crowd-crush simulation program and the bus simulation program for the Seo-gu Safety Experience Center.", "solution": "", "credits": "Client: Seo-gu, Daegu Metropolitan City (Seo-gu Office)\nScope: Program production\nReference: G2B R26TE16507613 \"Seo-gu Safety Experience Center Exhibit Fabrication & Installation\" · Contract date 2026.07.10\nDate: 2026.10\nDesign & Production: CHANGJOIN Co., Ltd."}, "180": {"cap": "Safety Calendar", "client": "Jung-gu Office, Seoul", "title": "Jung-gu Office Safety Calendar", "summary": "Safety calendar design & production", "overview": "Produced and delivered the 2023 safety calendar for Jung-gu Office, Seoul in December 2022. The back and open spaces of the calendar carry information on safety situations.", "solution": "", "credits": "Client: Jung-gu Office, Seoul\nScope: Calendar production\nDate: 2022.12\nDesign & Production: CHANGJOIN Co., Ltd."}, "164": {"cap": "Safety Experience Center Exhibits", "client": "Seo-gu Office, Daegu", "title": "Seo-gu Safety Experience Center — Exhibit Fabrication & Installation", "summary": "Exhibit fabrication & installation", "overview": "Fabricated and installed the exhibits for the Seo-gu Safety Experience Center on the third floor of the Pyeongnidul Village Community Center.", "solution": "", "credits": "Client: Seo-gu, Daegu Metropolitan City (Seo-gu Office)\nScope: Seo-gu Safety Experience Center exhibit fabrication & installation\nContract: G2B R26TE16507613 · Contract date 2026.07.10\nDate: 2026.09\nDesign & Production: CHANGJOIN Co., Ltd."}, "171": {"cap": "Safety Experience Programs", "client": "Seosan City", "title": "Seosan Seohaean Safety Experience Center — Programs", "summary": "Bicycle experience & emergency reporting programs", "overview": "Produced the bicycle experience program and the comprehensive emergency reporting program for the Seohaean Safety Experience Center.", "solution": "", "credits": "Client: Seosan City (Seohaean Safety Experience Center)\nScope: Program production\nDate: 2025.04\nDesign & Production: CHANGJOIN Co., Ltd."}, "186": {"cap": "Safety Experience Center Films", "client": "Gangwon State Office of Education", "title": "Gangwon State Office of Education Safety Experience Center — Films", "summary": "Guide program & experience zone educational films", "overview": "Produced the guide program and experience zone educational films for the Gangwon State Office of Education Safety Experience Center.", "solution": "", "credits": "Client: Gangwon State Office of Education\nScope: Guide program · experience zone educational films\nReference: G2B R26TA0149708202 \"Gangwon Institute of Special Education (Gangneung Branch) Safety Experience Center Exhibit Fabrication & Installation\" · Contract date 2026.05.28\nDate: 2026.05\nDesign & Production: CHANGJOIN Co., Ltd."}, "172": {"cap": "Traditional Market & Wildfire Safety Leaflet", "client": "Jangheung Fire Station", "title": "Jangheung Fire Station — Traditional Market & Wildfire Safety Leaflet", "summary": "Safety leaflet design & production", "overview": "Designed, produced, and delivered a custom leaflet explaining safety rules and action guidelines for keeping fire lanes clear in traditional markets and preventing wildfires.", "solution": "Two editions: keeping fire lanes clear in traditional markets, and wildfire prevention", "credits": "Client: Jangheung Fire Station\nScope: Booklet production\nDate: 2026.09\nDesign & Production: CHANGJOIN Co., Ltd."}, "182": {"cap": "Safety Sketchbook", "client": "Hanam City", "title": "Hanam Safety Experience Center — Comprehensive Safety Sketchbook", "summary": "Comprehensive safety sketchbook design & production", "overview": "Designed and produced a promotional sketchbook for the Hanam Safety Experience Center.", "solution": "", "credits": "Client: Hanam-si, Gyeonggi-do (Hanam Safety Experience Center)\nScope: Sketchbook production\nDate: 2022.01\nDesign & Production: CHANGJOIN Co., Ltd."}, "165": {"cap": "First Aid Kit", "client": "Yecheon Fire Station, Gyeongbuk", "title": "Yecheon Fire Station First Aid Kit", "summary": "First aid kit package production", "overview": "Designed and delivered a packaged first aid kit containing emergency medical supplies. Custom sticker printing is available.", "solution": "", "credits": "Client: Yecheon Fire Station, Gyeongbuk\nScope: First aid kit production & delivery\nDate: 2026.06\nDesign & Production: CHANGJOIN Co., Ltd."}, "173": {"cap": "Experience Equipment & Remodeling", "client": "Seosan City", "title": "Seohaean Safety Experience Center — Experience Equipment & Remodeling", "summary": "Safety experience equipment production & remodeling", "overview": "Planned, designed, and installed safety experience equipment including traffic safety experiences, a bicycle quiz, and pedestrian safety experiences.", "solution": "Motion implementation including 3D video and motion chairs, plus environmental design", "credits": "Client: Seosan-si, Chungcheongnam-do (Seohaean Safety Experience Center)\nScope: Experience equipment production & remodeling\nReference: G2B R25TE07203068 \"Children's Traffic Safety Experience Bus-type Simulation Production & Installation\" · Contract date 2025.09.08\nDate: 2025.10\nDesign & Production: CHANGJOIN Co., Ltd."}, "170": {"cap": "Fire Safety Leaflet", "client": "Dongjak-gu Office", "title": "Dongjak-gu Office Fire Safety Leaflet", "summary": "Fire safety leaflet design & production", "overview": "Designed, produced, and delivered a custom leaflet covering fire safety rules and evacuation tips to prevent fires and raise safety awareness among Dongjak residents.", "solution": "", "credits": "Client: Dongjak-gu Office, Seoul\nScope: Booklet production\nDate: 2025.03\nDesign & Production: CHANGJOIN Co., Ltd."}, "166": {"cap": "VR Zone Wall Design", "client": "Bucheon Fire Station", "title": "Bucheon Fire Station VR Experience Zone — Wall Design", "summary": "Environmental graphics · wall design", "overview": "Refreshed the walls and surrounding fixtures of the VR experience zone at Bucheon Fire Station so the zone stands out at a glance.", "solution": "", "credits": "Client: Bucheon Fire Station\nScope: VR experience zone wall design & installation\nDate: 2026.04\nDesign & Production: CHANGJOIN Co., Ltd."}, "177": {"cap": "Safety Experience Center Guide Leaflet", "client": "Seo-gu Office, Daegu", "title": "Seo-gu Safety Experience Center — Guide Leaflet", "summary": "Guide leaflet design & production", "overview": "Designed, produced, and delivered a custom leaflet introducing the main facilities and experience programs of the Seo-gu Safety Experience Center, with visitor guidance and safety education information.", "solution": "", "credits": "Client: Seo-gu, Daegu Metropolitan City (Seo-gu Office)\nScope: Booklet production\nReference: G2B R26TE16507613 \"Seo-gu Safety Experience Center Exhibit Fabrication & Installation\" · Contract date 2026.07.10\nDate: 2026.10\nDesign & Production: CHANGJOIN Co., Ltd."}, "175": {"cap": "Fire Safety Handkerchief", "client": "Hanwha", "title": "Hanwha Fire Safety Handkerchief", "summary": "Promotional merchandise production", "overview": "Designed, produced, and delivered a custom handkerchief that shows how to use a handkerchief in a fire.", "solution": "", "credits": "Client: Hanwha\nScope: Promotional merchandise production\nReference: Hanwha Safety Experience Event (2025.11)\nDate: 2025.11\nDesign & Production: CHANGJOIN Co., Ltd."}, "183": {"cap": "Senior Safety Leaflet", "client": "Support Center for Senior Citizens Living Alone", "title": "Support Center for Senior Citizens Living Alone — Safety Leaflet for Seniors in Single-Person Households", "summary": "Senior safety leaflet design & production", "overview": "Produced a safety education leaflet for seniors living in single-person households, clearly presenting everyday safety and home safety precautions.", "solution": "", "credits": "Client: Support Center for Senior Citizens Living Alone\nScope: Leaflet production\nDate: 2024\nDesign & Production: CHANGJOIN Co., Ltd."}, "184": {"cap": "Electrical Fire Prevention Kit", "client": "Songtan Fire Station", "title": "Songtan Fire Station Electrical Fire Prevention Kit", "summary": "Electrical fire prevention kit package production", "overview": "Designed and delivered a packaged kit of electrical fire prevention items. Custom sticker printing is available.", "solution": "", "credits": "Client: Songtan Fire Station\nScope: Electrical fire prevention kit production & delivery\nDate: 2026.02\nDesign & Production: CHANGJOIN Co., Ltd."}, "178": {"cap": "Safety Event Poster", "client": "National Health Insurance Service", "title": "National Health Insurance Service Safety Event Poster", "summary": "Event poster design & production", "overview": "Designed, produced, and delivered a custom poster to communicate and promote the key messages of the event and campaign.", "solution": "", "credits": "Client: National Health Insurance Service\nScope: Poster production\nReference: G2B \"2025 Safety Experience Camp Safe Clover Event\" · Contract date 2025.06.20\nDate: 2025.06\nDesign & Production: CHANGJOIN Co., Ltd."}, "174": {"cap": "Stair Environmental Graphics", "client": "Pocheon Fire Station", "title": "Pocheon Safety Experience Center — Staircase Foamex Environmental Graphics", "summary": "Staircase environmental graphics", "overview": "Applied designed Foamex panels to the interior staircase of the Pocheon Safety Experience Center, turning a passing space into environmental graphics that deliver safety information.", "solution": "", "credits": "Client: Pocheon Fire Station\nScope: Staircase Foamex installation\nDate: 2025.12\nDesign & Production: CHANGJOIN Co., Ltd."}, "188": {"cap": "Cold Wave Safety Film", "client": "Eunpyeong-gu Office", "title": "Eunpyeong-gu Office Cold Wave Safety Film", "summary": "Cold wave safety education film", "overview": "A safety education film for cold waves, clearly presenting precautions for a range of safety situations.", "solution": "", "credits": "Client: Eunpyeong-gu Office, Seoul\nScope: Media production\nDate: 2024.11\nDesign & Production: CHANGJOIN Co., Ltd."}, "168": {"cap": "Iui 119 Safety Center Upgrade", "client": "Suwon Fire Station", "title": "Suwon Fire Station Iui 119 Safety Center — Environmental Upgrade", "summary": "Acrylic & sheet finishes, location signage design", "overview": "An environmental upgrade completed in one pass: acrylic at the information desk, wall protection cushions, a residential distribution panel, and designed signage for the safety experience center.", "solution": "", "credits": "Client: Suwon Fire Station Iui 119 Safety Center\nScope: Acrylic and sheet installation · safety experience center location signage design\nDate: 2026.06\nDesign & Production: CHANGJOIN Co., Ltd."}, "187": {"cap": "Festival Safety Staff Film", "client": "Seoul Metropolitan Government", "title": "Seoul Metropolitan Government — Local Festival Safety Staff Film", "summary": "Local festival safety staff training film", "overview": "A safety education film for local festival safety staff at Seoul Metropolitan Government, clearly presenting on-site safety precautions for local festivals.", "solution": "", "credits": "Client: Seoul Metropolitan Government\nScope: Media production\nDate: 2024.12\nDesign & Production: CHANGJOIN Co., Ltd."}, "189": {"cap": "Senior Safety Education Film", "client": "Support Center for Senior Citizens Living Alone", "title": "Support Center for Senior Citizens Living Alone — Safety Education Film for Seniors in Single-Person Households", "summary": "Senior safety education film", "overview": "A safety education film for seniors living in single-person households, clearly presenting everyday safety and home safety precautions.", "solution": "", "credits": "Client: Support Center for Senior Citizens Living Alone\nScope: Media production\nDate: 2024\nDesign & Production: CHANGJOIN Co., Ltd."}, "176": {"cap": "Elevator Safety Handkerchief", "client": "SAFE", "title": "SAFE Elevator Safety Handkerchief", "summary": "Handkerchief design & production", "overview": "Custom-designed and delivered elevator safety rule handkerchiefs for SAFE (Citizens' Coalition for Safe Living).", "solution": "", "credits": "Client: SAFE (Citizens' Coalition for Safe Living)\nScope: Elevator safety rule handkerchief production\nDate: 2026.07\nDesign & Production: CHANGJOIN Co., Ltd."}};
+var WORK_EN = {"181": {"cap": "Safety Event Welcome Kit", "client": "LG Uplus", "title": "LG Uplus Safety Event Welcome Kit", "summary": "Welcome kit design & production", "overview": "Designed, produced, and delivered a custom welcome kit for safety event participants, including packaging boxes, team name badges, roulette draw tickets, and welcome stickers.", "solution": "", "credits": "Client: LG Uplus\nScope: Custom kit production\nDate: 2026.11\nDesign & Production: CHANGJOIN Co., Ltd."}, "179": {"cap": "Disaster Response Guidebook", "client": "Geumcheon-gu Office, Seoul", "title": "Geumcheon-gu Office Disaster Response Guidebook", "summary": "Disaster response guidebook design & production", "overview": "Produced a guidebook that pairs cover design aligned with disaster response procedures with planning that builds trust, raising both clarity of information and finish.", "solution": "", "credits": "Client: Geumcheon-gu Office, Seoul\nScope: Booklet production\nDate: 2022.07\nDesign & Production: Safety Department Store Co., Ltd."}, "163": {"cap": "Experience Center Exhibits", "client": "Gangwon State Office of Education", "title": "Gangwon Institute of Special Education Safety Experience Center — Exhibits", "summary": "Exhibit fabrication & installation", "overview": "Fabricated and installed the exhibits for the safety experience center on the first floor of the Gangwon Institute of Special Education (Gangneung Branch) in Gangneung.", "solution": "", "credits": "Client: Gangwon State Office of Education\nScope: Fabrication and installation of safety experience center exhibits, Gangwon Institute of Special Education (Gangneung Branch)\nContract: Korea ON-Line E-Procurement System (G2B) R26TA0149708202 · Contract date 2026.05.28\nDate: 2026.05 (contract)\nDesign & Production: CHANGJOIN Co., Ltd."}, "167": {"cap": "Simulation Programs", "client": "Seo-gu Office, Daegu", "title": "Seo-gu Safety Experience Center — Simulation Programs", "summary": "Crowd-crush & bus simulation programs", "overview": "Produced the crowd-crush simulation program and the bus simulation program for the Seo-gu Safety Experience Center.", "solution": "", "credits": "Client: Seo-gu, Daegu Metropolitan City (Seo-gu Office)\nScope: Program production\nReference: G2B R26TE16507613 \"Seo-gu Safety Experience Center Exhibit Fabrication & Installation\" · Contract date 2026.07.10\nDate: 2026.10\nDesign & Production: CHANGJOIN Co., Ltd."}, "180": {"cap": "Safety Calendar", "client": "Jung-gu Office, Seoul", "title": "Jung-gu Office Safety Calendar", "summary": "Safety calendar design & production", "overview": "Produced and delivered the 2023 safety calendar for Jung-gu Office, Seoul in December 2022. The back and open spaces of the calendar carry information on safety situations.", "solution": "", "credits": "Client: Jung-gu Office, Seoul\nScope: Calendar production\nDate: 2022.12\nDesign & Production: CHANGJOIN Co., Ltd."}, "164": {"cap": "Experience Center Exhibits", "client": "Seo-gu Office, Daegu", "title": "Seo-gu Safety Experience Center — Exhibit Fabrication & Installation", "summary": "Exhibit fabrication & installation", "overview": "Fabricated and installed the exhibits for the Seo-gu Safety Experience Center on the third floor of the Pyeongnidul Village Community Center.", "solution": "", "credits": "Client: Seo-gu, Daegu Metropolitan City (Seo-gu Office)\nScope: Seo-gu Safety Experience Center exhibit fabrication & installation\nContract: G2B R26TE16507613 · Contract date 2026.07.10\nDate: 2026.09\nDesign & Production: CHANGJOIN Co., Ltd."}, "171": {"cap": "Safety Experience Programs", "client": "Seosan City", "title": "Seosan Seohaean Safety Experience Center — Programs", "summary": "Bicycle experience & emergency reporting programs", "overview": "Produced the bicycle experience program and the comprehensive emergency reporting program for the Seohaean Safety Experience Center.", "solution": "", "credits": "Client: Seosan City (Seohaean Safety Experience Center)\nScope: Program production\nDate: 2025.04\nDesign & Production: CHANGJOIN Co., Ltd."}, "186": {"cap": "Safety Experience Center Films", "client": "Gangwon State Office of Education", "title": "Gangwon State Office of Education Safety Experience Center — Films", "summary": "Guide program & experience zone educational films", "overview": "Produced the guide program and experience zone educational films for the Gangwon State Office of Education Safety Experience Center.", "solution": "", "credits": "Client: Gangwon State Office of Education\nScope: Guide program · experience zone educational films\nReference: G2B R26TA0149708202 \"Gangwon Institute of Special Education (Gangneung Branch) Safety Experience Center Exhibit Fabrication & Installation\" · Contract date 2026.05.28\nDate: 2026.05\nDesign & Production: CHANGJOIN Co., Ltd."}, "172": {"cap": "Market & Wildfire Safety Leaflet", "client": "Jangheung Fire Station", "title": "Jangheung Fire Station — Traditional Market & Wildfire Safety Leaflet", "summary": "Safety leaflet design & production", "overview": "Designed, produced, and delivered a custom leaflet explaining safety rules and action guidelines for keeping fire lanes clear in traditional markets and preventing wildfires.", "solution": "Two editions: keeping fire lanes clear in traditional markets, and wildfire prevention", "credits": "Client: Jangheung Fire Station\nScope: Booklet production\nDate: 2026.09\nDesign & Production: CHANGJOIN Co., Ltd."}, "182": {"cap": "Safety Sketchbook", "client": "Hanam City", "title": "Hanam Safety Experience Center — Comprehensive Safety Sketchbook", "summary": "Comprehensive safety sketchbook design & production", "overview": "Designed and produced a promotional sketchbook for the Hanam Safety Experience Center.", "solution": "", "credits": "Client: Hanam-si, Gyeonggi-do (Hanam Safety Experience Center)\nScope: Sketchbook production\nDate: 2022.01\nDesign & Production: CHANGJOIN Co., Ltd."}, "165": {"cap": "First Aid Kit", "client": "Yecheon Fire Station, Gyeongbuk", "title": "Yecheon Fire Station First Aid Kit", "summary": "First aid kit package production", "overview": "Designed and delivered a packaged first aid kit containing emergency medical supplies. Custom sticker printing is available.", "solution": "", "credits": "Client: Yecheon Fire Station, Gyeongbuk\nScope: First aid kit production & delivery\nDate: 2026.06\nDesign & Production: CHANGJOIN Co., Ltd."}, "173": {"cap": "Equipment & Remodeling", "client": "Seosan City", "title": "Seohaean Safety Experience Center — Experience Equipment & Remodeling", "summary": "Safety experience equipment production & remodeling", "overview": "Planned, designed, and installed safety experience equipment including traffic safety experiences, a bicycle quiz, and pedestrian safety experiences.", "solution": "Motion implementation including 3D video and motion chairs, plus environmental design", "credits": "Client: Seosan-si, Chungcheongnam-do (Seohaean Safety Experience Center)\nScope: Experience equipment production & remodeling\nReference: G2B R25TE07203068 \"Children's Traffic Safety Experience Bus-type Simulation Production & Installation\" · Contract date 2025.09.08\nDate: 2025.10\nDesign & Production: CHANGJOIN Co., Ltd."}, "170": {"cap": "Fire Safety Leaflet", "client": "Dongjak-gu Office", "title": "Dongjak-gu Office Fire Safety Leaflet", "summary": "Fire safety leaflet design & production", "overview": "Designed, produced, and delivered a custom leaflet covering fire safety rules and evacuation tips to prevent fires and raise safety awareness among Dongjak residents.", "solution": "", "credits": "Client: Dongjak-gu Office, Seoul\nScope: Booklet production\nDate: 2025.03\nDesign & Production: CHANGJOIN Co., Ltd."}, "166": {"cap": "VR Zone Wall Design", "client": "Bucheon Fire Station", "title": "Bucheon Fire Station VR Experience Zone — Wall Design", "summary": "Environmental graphics · wall design", "overview": "Refreshed the walls and surrounding fixtures of the VR experience zone at Bucheon Fire Station so the zone stands out at a glance.", "solution": "", "credits": "Client: Bucheon Fire Station\nScope: VR experience zone wall design & installation\nDate: 2026.04\nDesign & Production: CHANGJOIN Co., Ltd."}, "177": {"cap": "Experience Center Guide Leaflet", "client": "Seo-gu Office, Daegu", "title": "Seo-gu Safety Experience Center — Guide Leaflet", "summary": "Guide leaflet design & production", "overview": "Designed, produced, and delivered a custom leaflet introducing the main facilities and experience programs of the Seo-gu Safety Experience Center, with visitor guidance and safety education information.", "solution": "", "credits": "Client: Seo-gu, Daegu Metropolitan City (Seo-gu Office)\nScope: Booklet production\nReference: G2B R26TE16507613 \"Seo-gu Safety Experience Center Exhibit Fabrication & Installation\" · Contract date 2026.07.10\nDate: 2026.10\nDesign & Production: CHANGJOIN Co., Ltd."}, "175": {"cap": "Fire Safety Handkerchief", "client": "Hanwha", "title": "Hanwha Fire Safety Handkerchief", "summary": "Promotional merchandise production", "overview": "Designed, produced, and delivered a custom handkerchief that shows how to use a handkerchief in a fire.", "solution": "", "credits": "Client: Hanwha\nScope: Promotional merchandise production\nReference: Hanwha Safety Experience Event (2025.11)\nDate: 2025.11\nDesign & Production: CHANGJOIN Co., Ltd."}, "183": {"cap": "Senior Safety Leaflet", "client": "Support Center for Senior Citizens Living Alone", "title": "Support Center for Senior Citizens Living Alone — Safety Leaflet for Seniors in Single-Person Households", "summary": "Senior safety leaflet design & production", "overview": "Produced a safety education leaflet for seniors living in single-person households, clearly presenting everyday safety and home safety precautions.", "solution": "", "credits": "Client: Support Center for Senior Citizens Living Alone\nScope: Leaflet production\nDate: 2024\nDesign & Production: CHANGJOIN Co., Ltd."}, "184": {"cap": "Electrical Fire Prevention Kit", "client": "Songtan Fire Station", "title": "Songtan Fire Station Electrical Fire Prevention Kit", "summary": "Electrical fire prevention kit package production", "overview": "Designed and delivered a packaged kit of electrical fire prevention items. Custom sticker printing is available.", "solution": "", "credits": "Client: Songtan Fire Station\nScope: Electrical fire prevention kit production & delivery\nDate: 2026.02\nDesign & Production: CHANGJOIN Co., Ltd."}, "178": {"cap": "Safety Event Poster", "client": "National Health Insurance Service", "title": "National Health Insurance Service Safety Event Poster", "summary": "Event poster design & production", "overview": "Designed, produced, and delivered a custom poster to communicate and promote the key messages of the event and campaign.", "solution": "", "credits": "Client: National Health Insurance Service\nScope: Poster production\nReference: G2B \"2025 Safety Experience Camp Safe Clover Event\" · Contract date 2025.06.20\nDate: 2025.06\nDesign & Production: CHANGJOIN Co., Ltd."}, "174": {"cap": "Stair Environmental Graphics", "client": "Pocheon Fire Station", "title": "Pocheon Safety Experience Center — Staircase Foamex Environmental Graphics", "summary": "Staircase environmental graphics", "overview": "Applied designed Foamex panels to the interior staircase of the Pocheon Safety Experience Center, turning a passing space into environmental graphics that deliver safety information.", "solution": "", "credits": "Client: Pocheon Fire Station\nScope: Staircase Foamex installation\nDate: 2025.12\nDesign & Production: CHANGJOIN Co., Ltd."}, "188": {"cap": "Cold Wave Safety Film", "client": "Eunpyeong-gu Office", "title": "Eunpyeong-gu Office Cold Wave Safety Film", "summary": "Cold wave safety education film", "overview": "A safety education film for cold waves, clearly presenting precautions for a range of safety situations.", "solution": "", "credits": "Client: Eunpyeong-gu Office, Seoul\nScope: Media production\nDate: 2024.11\nDesign & Production: CHANGJOIN Co., Ltd."}, "168": {"cap": "Iui 119 Safety Center Upgrade", "client": "Suwon Fire Station", "title": "Suwon Fire Station Iui 119 Safety Center — Environmental Upgrade", "summary": "Acrylic & sheet finishes, location signage design", "overview": "An environmental upgrade completed in one pass: acrylic at the information desk, wall protection cushions, a residential distribution panel, and designed signage for the safety experience center.", "solution": "", "credits": "Client: Suwon Fire Station Iui 119 Safety Center\nScope: Acrylic and sheet installation · safety experience center location signage design\nDate: 2026.06\nDesign & Production: CHANGJOIN Co., Ltd."}, "187": {"cap": "Festival Safety Staff Film", "client": "Seoul Metropolitan Government", "title": "Seoul Metropolitan Government — Local Festival Safety Staff Film", "summary": "Local festival safety staff training film", "overview": "A safety education film for local festival safety staff at Seoul Metropolitan Government, clearly presenting on-site safety precautions for local festivals.", "solution": "", "credits": "Client: Seoul Metropolitan Government\nScope: Media production\nDate: 2024.12\nDesign & Production: CHANGJOIN Co., Ltd."}, "189": {"cap": "Senior Safety Education Film", "client": "Support Center for Senior Citizens Living Alone", "title": "Support Center for Senior Citizens Living Alone — Safety Education Film for Seniors in Single-Person Households", "summary": "Senior safety education film", "overview": "A safety education film for seniors living in single-person households, clearly presenting everyday safety and home safety precautions.", "solution": "", "credits": "Client: Support Center for Senior Citizens Living Alone\nScope: Media production\nDate: 2024\nDesign & Production: CHANGJOIN Co., Ltd."}, "176": {"cap": "Elevator Safety Handkerchief", "client": "SAFE", "title": "SAFE Elevator Safety Handkerchief", "summary": "Handkerchief design & production", "overview": "Custom-designed and delivered elevator safety rule handkerchiefs for SAFE (Citizens' Coalition for Safe Living).", "solution": "", "credits": "Client: SAFE (Citizens' Coalition for Safe Living)\nScope: Elevator safety rule handkerchief production\nDate: 2026.07\nDesign & Production: CHANGJOIN Co., Ltd."}};
 var CUT_ALT_EN = {"work-342-2.jpg": "On-site view of the elevator safety experience corner", "work-342-7.jpg": "Overall layout of the exhibits", "work-358-2.jpg": "Orientation and CPR experience corner, on site", "work-358-3.jpg": "Interior of the traffic safety experience bus", "work-358-4.jpg": "Crowd-crush experience corner, on site", "work-373-2.jpg": "VR disaster experience wall graphic and monitors", "work-373-3.jpg": "VR safety experience zone layout drawing", "work-402-2.jpg": "Crowd simulation program — ABC action guide screen", "work-402-3.jpg": "Seatbelt use simulation screen", "work-374-2.jpg": "3F fire safety experience center wayfinding sign", "work-374-3.jpg": "Suwon Fire Station Iui 119 Safety Center information desk", "work-374-4.jpg": "Suwon Fire Station safety experience center wall graphic", "work-401-2.jpg": "Emergency reporting kiosk — three screens (emergency, great job, police dispatch)", "work-401-3.jpg": "Seohaean Safety Experience Center emergency reporting kiosk on site", "work-401-4.jpg": "Bicycle safety quiz screen and protective gear guide screen", "work-401-5-removed": "Children's traffic safety experience bus zone", "work-401-6.jpg": "Bicycle handlebar safety quiz O·X buttons", "work-299-2.jpg": "Bicycle safety quiz handlebar O·X button in use", "work-298-2.jpg": "Staircase fire evacuation guidance Foamex on site", "work-298-3.jpg": "Staircase fire evacuation decision Foamex on site", "work-377-2.jpg": "Severe weather action guide screen", "work-223-2.jpg": "Seoul festival safety staff training film scene", "work-223-3.jpg": "Festival site safety management film scene", "work-224-2.jpg": "Eunpyeong cold wave safety education film scene", "work-224-3.jpg": "Cold wave preparedness action guide film scene", "work-222-2.jpg": "Telecom financial fraud prevention film scene", "work-222-3.jpg": "Safety education film statistics screen", "work-222-4.jpg": "Telecom financial fraud prevention title screen", "work-393-2.jpg": "Three steps for using the handkerchief — open the door, cover nose and mouth, signal for help", "work-400-2.jpg": "Safe Together logotype", "work-400-3.jpg": "Color palette and typography", "work-400-4.jpg": "Event kit — roulette draw tickets, team badges, welcome stickers", "work-400-5.jpg": "Applications — welcome kit box and safety checkup materials", "work-403-2.jpg": "Safe Clover title logotype", "work-403-3.jpg": "Safe Clover symbol", "work-403-4.jpg": "Safe Clover color palette and typography", "work-403-5.jpg": "Applications — poster and banner", "work-395-2.jpg": "Inside — cigarette, kitchen, and everyday fire prevention rules", "work-397-2.jpg": "Inside — keeping fire lanes clear in traditional markets", "work-399-2.jpg": "Inside — experience corner guide", "work-232-2.jpg": "Contents and introduction pages", "work-234-2.jpg": "Program guide page", "work-231-2.jpg": "Inside — prevention of physical, sexual, telecom fraud, robbery, and theft crimes", "work-235-2.jpg": "Inner pages — fire prevention safety rules", "data#170-2": "In hand, opened for use", "data#170-3": "Folded and opened views, layered mockup", "data#172-2": "Wildfire prevention leaflet inside and traditional market leaflet outside, overlapping", "data#177-2": "Two-sided spread layout", "data#177-3": "Folded and opened views, layered", "data#182-2": "Earthquake safety, fire evacuation, extinguisher coloring, and subway safety pages", "data#183-2": "Part of the outside — 112 reporting guide and cover", "data#180-2": "February calendar page — front view of spring calendar"};
 var GIFT_EN = {"cpr-green": {"name": "CPR Training Balloon (Greeny)", "minq": "500 pcs or more", "spec": "A CPR training balloon that sounds when chest compressions are applied; latex construction for high durability.", "note": "Logo stickers: min. 500 pcs · priced separately"}, "cpr-heart": {"name": "CPR Training Balloon (Hearty)", "minq": "500 pcs or more", "spec": "Same specifications as Greeny, with an added feature that guides the compression position by sound.", "note": "Logo stickers: min. 500 pcs · priced separately"}, "worksheet": {"name": "Worksheet", "minq": "1,000 pcs or more", "spec": "A worksheet for learning about safety and what to do in an emergency."}, "block-ring": {"name": "Firefighter & Police Officer Blocks", "minq": "500 pcs or more", "spec": "A firefighter block activity set for understanding the firefighter's role and fire safety through assembly."}, "diy-truck": {"name": "Fire Truck DIY (Paper Art)", "minq": "500 pcs or more", "spec": "A fire truck DIY kit for learning the structure and dispatch process of a fire truck through hands-on assembly."}, "diy-car": {"name": "Fire Truck & Police Car DIY", "minq": "500 pcs or more", "spec": "A DIY experience kit for learning by drawing and coloring a fire truck."}, "fire-kit": {"name": "Fire Safety Experience Kit", "minq": "500 pcs or more", "spec": "A hands-on education kit for comprehensive fire and extinguisher training — from reading the pressure gauge to pulling the extinguisher seal.", "note": "Items available separately · logo stickers: min. 500 pcs · priced separately", "opts": "Pressure gauge sticker · extinguisher seal · extinguisher piggy bank · flame cup target · extinguisher checklist (items available separately)"}, "banner": {"name": "Event Banner", "minq": "1 pc or more", "spec": "Price varies with size and requirements."}, "namecard": {"name": "Business Cards", "minq": "500 pcs or more", "spec": "Custom production with information layout and design."}, "calendar": {"name": "Calendar", "minq": "100 pcs or more", "spec": "Custom production to match copy and photo composition."}, "picket": {"name": "Picket / Sash", "minq": "1 pc or more", "spec": "Highly useful at corporate and institutional events; custom copy and colors available."}, "smallbag": {"name": "Small Bag", "minq": "200 pcs or more", "spec": "A small bag for carrying experience activity materials; custom design available."}, "lholder": {"name": "L-Holder", "minq": "500 pcs or more", "spec": "Custom design for corporate and institutional training and events."}, "package": {"name": "Package", "minq": "100 pcs or more", "spec": "Custom production for educational or promotional purposes."}, "leaflet": {"name": "Leaflet", "minq": "1,000 pcs or more", "spec": "A leaflet fully customizable in content and design."}, "brochure": {"name": "Brochure", "minq": "100 pcs or more", "spec": "A versatile brochure with custom design."}, "msgcard": {"name": "Message Card", "minq": "100 pcs or more", "spec": "A message card for reflecting on feelings or meaning in a short line."}, "letter": {"name": "Letterhead", "minq": "100 pcs or more", "spec": "Suited to conveying brand identity; standard formats and designs available."}, "wristband": {"name": "Wristband", "minq": "100 pcs or more", "spec": "For events and operations, adding polish to event promotion."}, "poster": {"name": "Poster", "minq": "20 pcs or more", "spec": "For corporate event promotion; custom size, stock, and design."}, "flyer": {"name": "Flyer", "minq": "200 pcs or more", "spec": "Great for distribution and guidance; custom content and design."}, "marsname": {"name": "Mini Banner", "minq": "Small-run inquiry", "spec": "Ideal for counters and event tables; custom copy and size."}, "tumbler": {"name": "Tumbler", "minq": "30 pcs or more", "spec": "Good for everyday use and campaigns; custom logo and design printing."}, "mug": {"name": "Mug", "minq": "50 pcs or more", "spec": "Used in offices, homes, and more; custom design printing."}, "towel": {"name": "Handkerchief", "minq": "300 pcs or more", "spec": "Good at corporate and institutional events; custom copy for the occasion."}, "canvasbag": {"name": "Canvas Bag", "minq": "100 pcs or more", "spec": "A promotional package for education, support, and experience events; custom design."}, "pouch": {"name": "Pouch", "minq": "100 pcs or more", "spec": "Suited to packing small items; custom printed design."}, "cleaner": {"name": "Multi Cleaner", "minq": "500 pcs or more", "spec": "Cleans dust and marks from electronics, household items, and more; custom design."}, "fan": {"name": "Fan", "minq": "250 pcs or more", "spec": "Custom design with guide copy and characters."}, "acrylic-stand": {"name": "Acrylic Stand", "minq": "100 pcs or more (small-run inquiry)", "spec": "For exhibitions, goods, and promotion; custom design.", "note": "Small-run inquiry"}, "acrylic-keyring": {"name": "Acrylic Keyring", "minq": "Small-run inquiry", "spec": "For brands, goods, and event souvenirs; custom shape and design."}, "minigun": {"name": "Magnet", "minq": "30 pcs or more", "spec": "For souvenirs and promotion; custom printed design."}, "bell-keyring": {"name": "Squishy Keyring", "minq": "100 pcs or more", "spec": "Suited to events, sales promotion, and goods; custom design."}, "smarttok": {"name": "Smart Tok", "minq": "Small-run inquiry", "spec": "Adds phone convenience and promotion at once; custom printed design."}, "pinbutton": {"name": "Pin Button", "minq": "4 pcs or more", "spec": "For events and campaigns; custom images and copy."}, "coaster": {"name": "Coaster", "minq": "1,000 pcs or more", "spec": "For cafés, events, and offices; custom material and printed design."}, "tattoo": {"name": "Tattoo Sticker", "minq": "100 pcs or more", "spec": "Great for events and campaigns; custom design."}, "phonecase": {"name": "Phone Case", "minq": "Small-run inquiry", "spec": "For corporate and brand goods; custom design by device model."}, "uniform": {"name": "Team Uniform", "minq": "10 pcs or more", "spec": "Team wear for corporate and institutional events with custom logo and design."}, "sketchbook": {"name": "Sketchbook", "minq": "500 pcs or more", "spec": "The front tests safety knowledge with O·X quizzes; the back is left open for drawing."}, "note": {"name": "Notebook", "minq": "500 pcs or more", "spec": "Custom cover design; additional prints such as stickers available."}, "pen": {"name": "Ballpoint Pen", "minq": "50 pcs or more", "spec": "Custom engraving of logos and copy."}, "thanks-envelope": {"name": "Thank-You Envelope", "minq": "500 pcs or more", "spec": "Custom production with design elements for events and institutional gifts."}, "bookmark": {"name": "Bookmark", "minq": "100 pcs or more", "spec": "Good for promotion and souvenirs; custom design and copy."}, "sticker": {"name": "Sticker", "minq": "500 pcs or more", "spec": "Easy to produce and use at corporate and institutional events; custom copy and design."}, "masktape": {"name": "Masking Tape", "minq": "50 pcs or more", "spec": "Custom production by choosing design and color to fit the purpose.", "note": "", "opts": ""}, "mousepad": {"name": "Mousepad", "minq": "500 pcs or more", "spec": "Suited to offices and cafeterias; custom image and logo printing."}, "acrylic-nameplate": {"name": "Acrylic Nameplate", "minq": "50 pcs or more", "spec": "For events, institutions, and offices; custom name and affiliation."}, "cardwallet": {"name": "Fire Truck Card Wallet", "minq": "500 pcs or more", "spec": "A card wallet printed with a fire truck."}, "firetruck-usb": {"name": "Fire Truck USB", "minq": "50 pcs or more", "spec": "A USB with a fire truck design for event promotion and more.", "note": "Min. 100 pcs for logo sticker production"}, "usb": {"name": "USB", "minq": "30 pcs or more", "spec": "For corporate and general use; custom capacity and design."}, "metalsticker": {"name": "Removable Sticker", "minq": "50 pcs or more", "spec": "Custom removable stickers promoting characters and brand images."}, "ruler": {"name": "Ruler", "minq": "50 pcs or more", "spec": "For office and study use; custom scale design and logo printing."}, "postit": {"name": "Sticky Notes", "minq": "25 pcs or more", "spec": "For office and promotion; custom logo and copy printing."}, "diary": {"name": "Diary", "minq": "10 pcs or more", "spec": "For corporate and institutional goods; custom cover and inner pages."}, "highlighter": {"name": "Highlighter", "minq": "500 pcs or more", "spec": "For office and study; custom logo printing."}, "stamp": {"name": "Stamp", "minq": "100 pcs or more", "spec": "For office and commemorative use; custom copy and design."}, "fire-towel": {"name": "Fire Evacuation Handkerchief", "minq": "100 pcs or more", "spec": "Protects breathing from smoke during a fire.", "note": "Logo stickers: min. 500 pcs · extra cost separate"}, "firstaid": {"name": "First Aid Cabinet", "minq": "50 pcs or more", "spec": "Custom production in various materials and types with custom design."}, "extinguisher": {"name": "Home (Vehicle) Fire Extinguisher", "minq": "100 pcs or more", "spec": "Kept at home and in vehicles to respond to fires; custom design available."}, "firepatch": {"name": "Outlet Fire Suppression Patch", "minq": "500 pcs or more", "spec": "A suppression patch that attaches to power strip outlets easily, one per socket.", "note": "Logo stickers: min. 500 pcs · extra cost separate"}, "silver-spoon": {"name": "Silver Cutlery Set", "minq": "50 pcs or more", "spec": "A gift set for event thank-yous; custom composition and packaging design."}, "diffuser": {"name": "Diffuser", "minq": "Logo stickers 500 pcs or more", "spec": "For commemorations, events, and thank-you gifts; custom via package design and message.", "note": "Logo stickers: min. 500 pcs · priced separately"}, "plaque": {"name": "Plaque of Appreciation", "minq": "1 pc or more", "spec": "For institutional awards and commemorative events; custom copy and design elements."}, "retiree-plaque": {"name": "Retirement Nameplate", "minq": "1 pc or more", "spec": "For retirements and service recognition within institutions; custom design."}, "heatwave-kit": {"name": "Heat Wave Safety Kit", "minq": "300 pcs or more", "spec": "An essential safety kit for summer heat waves, with items that help prevent heat illness and support health and body temperature control in daily life.", "opts": "Wet wipes · parasol · portable fan · tumbler · cooling scarf · insect-repellent bracelet · fan · cooling sleeves · mosquito repellent · hat (selection available)"}, "coldwave-kit": {"name": "Cold Wave Safety Kit", "minq": "300 pcs or more", "spec": "A safety kit for winter cold waves, composed of everyday items such as warmth supplies.", "opts": "Hot water bottle · earmuffs · scarf · hand cream · fur gloves · blanket · neck warmer · tumbler · sleeping socks (selection available)"}, "women-kit": {"name": "Women's Safety Kit", "minq": "300 pcs or more", "spec": "A safety kit prepared for risky situations in daily life and while traveling.", "opts": "LED alarm · self-defense spray · parcel label eraser · home camera · oxygen can · hand sanitizer · card-type multi-tool · whistle · flashlight keyring · first-aid pouch"}, "disaster-kit": {"name": "Disaster Safety Kit", "minq": "300 pcs or more", "spec": "A kit of essential safety supplies to support initial response and safe preparedness when a disaster strikes.", "opts": "Multi-tool · flashlight · disposable emergency set · foil blanket · whistle · power bank · hand sanitizer · cotton gloves · disposable masks · fire evacuation handkerchief"}, "fire-kit2": {"name": "Fire Safety Kit", "minq": "300 pcs or more", "spec": "A kit of safety supplies to prevent fires and support safe evacuation and response in the early stages.", "opts": "Fire evacuation handkerchief · power strip · fire patch · wet bandage · alcohol swabs · work gloves · mini extinguisher · skin protectant · escape rope · multi-tool"}};
 
@@ -1632,8 +1639,9 @@ function applyTheme() {
 function applyLangButton() {
   var lb = $('#langToggle'); if (!lb) return;
   lb.classList.toggle('is-en', isEn());
-  var lbl = isEn() ? 'Switch to Korean' : 'Switch to English';
-  lb.setAttribute('aria-label', lbl); lb.setAttribute('title', lbl);
+  var lbl = isEn() ? 'Language: English. Switch to Korean' : 'Language: 한국어. Switch to English';
+  var ttl = isEn() ? '한국어로 전환 (KR)' : 'Switch to English (EN)';
+  lb.setAttribute('aria-label', lbl); lb.setAttribute('title', ttl);
   var btn = $('#menuBtn');
   if (btn) { var open = document.body.classList.contains('menu-open'); btn.setAttribute('aria-label', open ? T('menu_close', '메뉴 닫기') : T('menu_open', '메뉴 열기')); }
 }
@@ -1735,7 +1743,9 @@ function giftLoc(it){
 function giftPrice(p){
   if (!isEn()) return p;
   if (p === '금액문의') return 'Request a quote';
-  return String(p).replace(/([\d,]+)\s*원/g, 'KRW $1');
+  var s = String(p);
+  if (/^([\d,]+)원~$/.test(s)) return 'From KRW ' + s.replace(/원~$/, '');
+  return s.replace(/([\d,]+)\s*원/g, 'KRW $1');
 }
 function giftCard(it){
   var L = giftLoc(it);
