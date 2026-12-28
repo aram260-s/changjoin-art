@@ -1,0 +1,28 @@
+# 창조인 아트 — Changjoin Art
+
+> 안전을 디자인하는 스튜디오. 안전체험 전문기업 ㈜창조인의 디자인 스튜디오로, 공간·그래픽·영상·굿즈까지 맞춤 디자인을 만듭니다. 슬로건 「맞추다.」(Made to fit you.)
+
+## 개요
+- **이름**: 창조인 아트 (Changjoin Art)
+- **모체**: ㈜창조인 (대표이사 이경숙, 서울 금천구) — 안전체험 전문기업
+- **슬로건**: 맞추다. — 안전을 넘어, 사람에게 닿는 디자인을 만듭니다.
+- **분야**: 안전 디자인, 공간(Space), 그래픽(Graphic), 영상·콘텐츠(Film & Content), 굿즈(Goods)·기프트 70종
+- **대표 작업**: 안전체험관 공간·전시 디자인, 안전교육 교구·인쇄물, 안전 포스터·홍보물, 안전 기프트·굿즈
+- **웹사이트**: https://aram260-s.github.io/changjoin-art/dark/
+- **스마트스토어**: https://smartstore.naver.com/changjoin_art
+- **문의**: art@changjoinkorea.kr · 02-6933-8119
+
+## 주요 페이지
+- 홈/Works: https://aram260-s.github.io/changjoin-art/dark/
+- Gift: https://aram260-s.github.io/changjoin-art/dark/#/gift
+- About: https://aram260-s.github.io/changjoin-art/dark/#/about
+- Contact: https://aram260-s.github.io/changjoin-art/dark/#/contact
+
+## 가족 서비스 (㈜창조인)
+- **㈜창조인** — 안전체험 전문기업(안전체험관 설계·시공, 안전체험장비, 안전교육·행사): https://www.changjoinkorea.kr
+- **안전해요** — ㈜창조인 안전체험 운영사례 플랫폼: https://safe-edu-test.changjoin-dev.workers.dev
+- **안전백화점** — 안전·안전교육 교구·안전체험장비 종합 쇼핑몰: https://www.xn--3h3b79n97bob892j.com
+- **체험관닥터** — ㈜창조인의 안전체험관 종합관리서비스
+
+---
+최종 업데이트: 2026-12-28

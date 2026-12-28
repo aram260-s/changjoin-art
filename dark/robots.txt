@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://aram260-s.github.io/changjoin-art/sitemap.xml
