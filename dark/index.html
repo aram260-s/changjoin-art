@@ -2908,7 +2908,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
     tab.setAttribute('aria-expanded', open ? 'true' : 'false');
     tab.setAttribute('aria-label', open ? (dockEn() ? 'Collapse family sidebar' : '패밀리 사이드바 접기') : (dockEn() ? 'Open family sidebar' : '패밀리 사이드바 열기'));
     if (persist) writePref(open);
-    if (focusEl) { (function (el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } if (document.activeElement === el) return; setTimeout(function () { if (document.activeElement === el) return; try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } }, 60); })(focusEl); }
+    if (focusEl) { (function (el) { try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } if (document.activeElement === el) return; setTimeout(function () { var a = document.activeElement; if (a && a !== document.body && a !== document.documentElement) return; try { el.focus({ preventScroll: true }); } catch (e) { try { el.focus(); } catch (e2) {} } }, 60); })(focusEl); }
   }
 
   /* 초기 상태: 웹(≥768px)은 펼침 기본 + localStorage 유지. 모바일(≤767px)은 항상 접힘 아이콘 탭으로 시작 */
