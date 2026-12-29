@@ -969,8 +969,11 @@ html.theme-light .cdock.v65 .v65-panel, body.theme-light .cdock.v65 .v65-panel{b
 .cdock.v65 .v66-2line{display:flex; flex-direction:column; align-items:center;}
 .cdock.v65 .v65-type.v66-2line{margin-top:7px;}
 .cdock.v65 .v66-2line .v66-l2{display:block; margin-top:0.75px; line-height:0;}
-/* :active — 문의 칸은 어두운 워시 대신 한 단계 진한 민트(잉크 #111214 대비 5.95:1 유지) */
-.cdock.v65 .v65-ct:active{background:#35A37A;}
+/* v6.6 간편 고객문의 호버 — 단색 대신 좌→우로 퍼지는 입체적 민트 그라데이션(상단 하이라이트)
+   · 잉크 #111214 대비: 좌 #3EB688 7.36:1 → #48C797 8.83:1 → #68DBB1 11.03:1 → 우 #8CE9C7 13.03:1 (전 구간 7:1 이상 · 흰 하이라이트는 대비만 높임) */
+.cdock.v65 .v65-ct.is-hov, .cdock.v65 .v65-ct:focus-visible{background:radial-gradient(120% 150% at 76% 8%, rgba(255,255,255,.34) 0%, rgba(255,255,255,0) 58%), linear-gradient(90deg, #3EB688 0%, #48C797 30%, #68DBB1 64%, #8CE9C7 100%); box-shadow:inset 0 1px 0 rgba(255,255,255,.40);}
+/* :active — 문의 칸은 어두운 워시 대신 한 단계 진한 민트(잉크 #111214 대비 5.95:1 유지) · 호버 그라데이션 해제 */
+.cdock.v65 .v65-ct:active{background:#35A37A; box-shadow:none;}
 /* 낮은 화면 하단 페이드 — 480px 이하 미디어쿼리 밖에서도 스크롤이 남으면 표시(481~504px 창) */
 .cdock.v65 .v65-panel.has-more{-webkit-mask-image:linear-gradient(180deg,#000 calc(100% - 18px), transparent 100%);mask-image:linear-gradient(180deg,#000 calc(100% - 18px), transparent 100%);}
 /* ── v6.6 아트 통합: 독 레이아웃(우측 120px 거터) · 접힘 · 모바일 탭 44×112 ── */
